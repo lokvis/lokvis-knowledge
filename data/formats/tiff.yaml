@@ -1,0 +1,26 @@
+id: format:tiff
+version: 1.0.0
+domain: image
+name: TIFF
+extensions: [.tif, .tiff]
+mimeTypes: [image/tiff]
+spec:
+  organization: Adobe
+  url: https://www.adobe.io/open/standards/TIFF.html
+  status: de-facto
+features:
+  alpha: true
+  animation: false
+  lossy: true
+  lossless: true
+  exif: true
+  icc-profile: true
+  multi-page: true
+limits:
+  maxFileSize: 4294967295
+compression:
+  lossy: { algorithm: JPEG }
+  lossless: { algorithm: LZW }
+releasedAt: "1992-06-03"
+sources: [ref:tiff-spec]
+reviewedAt: "2026-07-30"

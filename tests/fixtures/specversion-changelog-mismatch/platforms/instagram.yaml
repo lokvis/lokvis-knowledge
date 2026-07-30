@@ -1,0 +1,20 @@
+id: platform:instagram
+version: 1.0.0
+name: Instagram
+category: social
+# Violation: specVersion "2026.01" does not match last changelog entry "2026.02"
+specVersion: "2026.01"
+specs:
+  - key: post
+    kind: image
+    acceptedFormats: [format:jpeg, format:webp]
+    maxFileSize: 30000000
+changelog:
+  - specVersion: "2026.01"
+    date: "2026-01-15"
+    changes: "Initial snapshot."
+  - specVersion: "2026.02"
+    date: "2026-07-30"
+    changes: "Bumped maxFileSize."
+sources: [ref:instagram]
+reviewedAt: "2026-07-30"

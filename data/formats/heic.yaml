@@ -1,0 +1,24 @@
+id: format:heic
+version: 1.0.0
+domain: image
+name: HEIC
+extensions: [.heic]
+mimeTypes: [image/heic]
+spec:
+  organization: ISO/IEC
+  url: https://www.iso.org/standard/66067.html
+  status: standard
+features:
+  alpha: true
+  animation: true
+  lossy: true
+  lossless: true
+  hdr: true
+  exif: true
+  icc-profile: true
+  multi-page: true
+compression:
+  lossy: { algorithm: HEVC }
+  lossless: { algorithm: HEVC-Lossless }
+sources: [ref:heic-spec]
+reviewedAt: "2026-07-30"

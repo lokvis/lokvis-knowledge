@@ -1,0 +1,22 @@
+# CODEOWNERS — lokvis-knowledge
+# 规则：默认所有变更由 lokvis 数据 maintainer 评审；
+# 数据目录按子模块细分，便于精准分派。
+# 维护：org/team slug 请在首次推送前由 maintainer 确认后替换占位符。
+
+# 默认：所有未匹配路径
+*                           @lokvis/maintainers
+
+# 数据目录按模块细化（任一变更需数据 maintainer 评审）
+/data/formats/              @lokvis/maintainers
+/data/platforms/            @lokvis/maintainers
+/data/compatibility/        @lokvis/maintainers
+/data/benchmarks/           @lokvis/maintainers
+/data/taxonomy/             @lokvis/maintainers
+/data/references/           @lokvis/maintainers
+
+# schema 变更影响发布包契约，强制评审
+/schemas/                   @lokvis/maintainers
+
+# 校验/构建/CI 脚本变更影响发布管线
+/scripts/                   @lokvis/maintainers
+/.github/workflows/         @lokvis/maintainers

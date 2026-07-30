@@ -1,0 +1,20 @@
+id: platform:email
+version: 1.0.0
+name: Email
+category: web-standard
+specVersion: "2026.07"
+specs:
+  - key: inline-image
+    kind: image
+    acceptedFormats: [format:jpeg, format:png, format:gif]
+    notes: "JPEG, PNG, and GIF render across all major email clients; WebP, SVG, and AVIF rendering varies by client."
+  - key: attachment
+    kind: image
+    acceptedFormats: [format:jpeg, format:png, format:gif, format:tiff, format:bmp, format:webp, format:heic]
+    notes: "Maximum message size, including attachments, is set by the mail provider."
+changelog:
+  - specVersion: "2026.07"
+    date: "2026-07-15"
+    changes: "Initial snapshot."
+sources: [ref:email]
+reviewedAt: "2026-07-30"

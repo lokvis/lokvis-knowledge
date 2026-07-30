@@ -1,0 +1,29 @@
+id: taxonomy:env-keys
+version: 1.1.0
+terms:
+  - key: chrome
+    label: Google Chrome (desktop)
+    definition: "Chrome stable channel on desktop platforms."
+  - key: safari
+    label: Safari (macOS)
+    definition: "Safari on macOS."
+  - key: firefox
+    label: Mozilla Firefox (desktop)
+    definition: "Firefox release channel on desktop platforms."
+  - key: edge
+    label: Microsoft Edge (desktop)
+    definition: "Chromium-based Edge on desktop platforms."
+  - key: ios-safari
+    label: Safari (iOS / iPadOS)
+    definition: "Safari and WebKit views on iOS/iPadOS."
+  - key: android-chrome
+    label: Chrome (Android)
+    definition: "Chrome stable channel on Android."
+  - key: samsung-internet
+    label: Samsung Internet (Android)
+    definition: "Samsung Internet browser on Android, based on Chromium."
+  - key: opera
+    label: Opera (desktop)
+    definition: "Chromium-based Opera on desktop platforms."
+sources: [ref:lokvis-editorial]
+reviewedAt: "2026-07-30"

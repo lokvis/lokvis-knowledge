@@ -1,0 +1,15 @@
+id: format:gif
+version: 1.0.0
+domain: image
+name: GIF
+extensions: [.gif]
+mimeTypes: [image/gif]
+spec:
+  organization: W3C
+  url: https://www.w3.org/Graphics/GIF/spec-gif89a.txt
+  status: standard
+features:
+  animation: true
+  lossless: true
+sources: [ref:gif-spec]
+reviewedAt: "2026-07-30"

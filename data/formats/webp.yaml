@@ -1,0 +1,29 @@
+id: format:webp
+version: 1.0.0
+domain: image
+name: WebP
+extensions: [.webp]
+mimeTypes: [image/webp]
+spec:
+  organization: Google
+  url: https://developers.google.com/speed/webp/docs/riff_container
+  status: de-facto
+features:
+  alpha: true
+  animation: true
+  lossy: true
+  lossless: true
+  hdr: false
+  exif: true
+  icc-profile: true
+  progressive: false
+limits:
+  maxWidth: 16383
+  maxHeight: 16383
+  maxBitDepth: 8
+compression:
+  lossy: { algorithm: VP8 }
+  lossless: { algorithm: WebP-Lossless }
+releasedAt: "2010-09-30"
+sources: [ref:webp-spec]
+reviewedAt: "2026-07-30"

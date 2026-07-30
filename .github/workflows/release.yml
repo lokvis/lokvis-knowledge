@@ -1,0 +1,61 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+
+      - name: Sync version from tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          case "$TAG" in
+            v[0-9]*.[0-9]*.[0-9]*) ;;
+            *) echo "Invalid tag: $TAG" >&2; exit 1 ;;
+          esac
+          npm version --no-git-tag-version "${TAG#v}"
+
+      - name: Validate data
+        run: pnpm validate
+
+      - name: Build data packages
+        run: pnpm build
+
+      - name: Publish npm packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          for pkg in packages/data-*; do
+            (cd "$pkg" && npm publish --access public)
+          done
+
+      - name: Bundle JSON for GitHub Release
+        run: |
+          mkdir -p release-bundle
+          for pkg in packages/data-*; do
+            cp "$pkg"/dist/*.json release-bundle/
+          done
+          (cd release-bundle && tar czf ../lokvis-knowledge-data.tar.gz .)
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: lokvis-knowledge-data.tar.gz
+          generate_release_notes: true

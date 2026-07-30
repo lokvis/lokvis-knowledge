@@ -1,0 +1,22 @@
+id: format:ico
+version: 1.0.0
+domain: image
+name: ICO
+extensions: [.ico]
+mimeTypes: [image/vnd.microsoft.icon]
+spec:
+  organization: Microsoft
+  url: https://learn.microsoft.com/en-us/previous-versions/ms997538(v=msdn.10)
+  status: de-facto
+features:
+  alpha: true
+  animation: false
+  lossy: false
+  lossless: true
+  multi-page: true
+limits:
+  maxWidth: 256
+  maxHeight: 256
+  maxBitDepth: 32
+sources: [ref:ico-spec]
+reviewedAt: "2026-07-30"

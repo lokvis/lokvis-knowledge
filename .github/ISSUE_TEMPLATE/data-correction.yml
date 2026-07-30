@@ -1,0 +1,57 @@
+name: 数据纠错 (Data Correction)
+description: 对已有记录的字段级事实纠错。来源必填，不接受观点/建议类诉求。
+title: "纠错: <模块>/<记录 id> - <偏差一句话>"
+labels: ["data-correction", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢帮助提升数据准确性。lokvis-knowledge 只收录**可由来源验证的客观事实**。
+        - ❌ "应该用 AVIF"、"推荐尺寸是 1080" 这类观点/建议不属于本仓范畴（请到 lokvis-cloud 反馈）
+        - ✅ "Instagram 静态图最大尺寸为 1080×1080，原数据写为 1080×1350 是错的" —— 请附 S1–S4 来源
+  - type: input
+    id: record
+    attributes:
+      label: 待纠正的记录 id
+      description: 形如 `format:webp` / `platform:instagram` / `compat:image-compress`
+      placeholder: "format:webp"
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: 出错字段路径
+      description: YAML 路径，例如 `features.animation` 或 `specs[0].maxDimensions`
+      placeholder: "specs[0].maxDimensions.width"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: 当前（错误）值
+      description: 直接复制当前数据值
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: 正确值
+      description: 应当替换为的事实值
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 来源（必填，S1–S4）
+      description: |
+        每条来源单独一行，注明级别与可访问 URL。不接受论坛帖子/博客转述/AI 生成内容作为唯一来源。
+        示例：
+        - S2 Instagram Help — https://help.instagram.com/...（accessedAt: 2026-07-30）
+        - S3 caniuse — https://caniuse.com/avif
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明（可选）
+      description: 历史快照链接、上游 changelog、相关 issue 等

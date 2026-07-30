@@ -1,0 +1,31 @@
+id: platform:instagram
+version: 1.0.0
+name: Instagram
+category: social-media
+specVersion: "2026.07"
+specs:
+  - key: feed-portrait
+    kind: image
+    recommendedSize: { width: 1080, height: 1350 }
+    aspectRatio: "4:5"
+    acceptedFormats: [format:jpeg, format:png, format:heic]
+    maxFileSize: 8388608
+    notes: "Server re-encodes uploads; images wider than 1080 px are downscaled."
+  - key: story
+    kind: image
+    recommendedSize: { width: 1080, height: 1920 }
+    aspectRatio: "9:16"
+    acceptedFormats: [format:jpeg, format:png, format:heic]
+    maxFileSize: 8388608
+  - key: profile-photo
+    kind: image
+    recommendedSize: { width: 320, height: 320 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png]
+    notes: "Displayed cropped to a circle."
+changelog:
+  - specVersion: "2026.07"
+    date: "2026-07-15"
+    changes: "Initial snapshot."
+sources: [ref:instagram]
+reviewedAt: "2026-07-30"

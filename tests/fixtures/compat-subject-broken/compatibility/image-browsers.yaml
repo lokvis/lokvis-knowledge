@@ -1,0 +1,14 @@
+id: compat:image-browsers
+version: 1.0.0
+domain: image
+environments:
+  - env: chrome
+  - env: safari
+entries:
+  # Violation: subject "format:nonexistent" is not a registered format
+  - subject: format:nonexistent
+    support:
+      chrome: { status: supported, since: "1" }
+      safari: { status: supported, since: "1" }
+sources: [ref:caniuse]
+reviewedAt: "2026-07-30"

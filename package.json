@@ -1,0 +1,22 @@
+{
+  "name": "lokvis-knowledge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Lokvis Product Knowledge Graph - machine-consumable structured facts (CC BY 4.0)",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "ci": "npm run validate && npm run build && npm run test"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "json-schema-to-typescript": "^15.0.4",
+    "yaml": "^2.8.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

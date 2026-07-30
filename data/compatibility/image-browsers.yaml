@@ -1,0 +1,155 @@
+id: compat:image-browsers
+version: 1.2.0
+domain: image
+environments:
+  - env: chrome
+  - env: safari
+  - env: firefox
+  - env: edge
+  - env: ios-safari
+  - env: android-chrome
+  - env: samsung-internet
+  - env: opera
+entries:
+  - subject: format:jpeg
+    support:
+      chrome: { status: supported, since: "1" }
+      safari: { status: supported, since: "1" }
+      firefox: { status: supported, since: "1" }
+      edge: { status: supported, since: "12" }
+      ios-safari: { status: supported, since: "1" }
+      android-chrome: { status: supported, since: "18" }
+      samsung-internet: { status: supported, since: "4" }
+      opera: { status: supported, since: "15" }
+  - subject: format:png
+    support:
+      chrome: { status: supported, since: "1" }
+      safari: { status: supported, since: "1" }
+      firefox: { status: supported, since: "1" }
+      edge: { status: supported, since: "12" }
+      ios-safari: { status: supported, since: "1" }
+      android-chrome: { status: supported, since: "18" }
+      samsung-internet: { status: supported, since: "4" }
+      opera: { status: supported, since: "15" }
+  - subject: format:gif
+    support:
+      chrome: { status: supported, since: "1" }
+      safari: { status: supported, since: "1" }
+      firefox: { status: supported, since: "1" }
+      edge: { status: supported, since: "12" }
+      ios-safari: { status: supported, since: "1" }
+      android-chrome: { status: supported, since: "18" }
+      samsung-internet: { status: supported, since: "4" }
+      opera: { status: supported, since: "15" }
+  - subject: format:webp
+    support:
+      chrome: { status: supported, since: "32" }
+      safari: { status: supported, since: "14" }
+      firefox: { status: supported, since: "65" }
+      edge: { status: supported, since: "18" }
+      ios-safari: { status: supported, since: "14" }
+      android-chrome: { status: supported, since: "32" }
+      samsung-internet: { status: supported, since: "4" }
+      opera: { status: supported, since: "19" }
+  - subject: format:avif
+    support:
+      chrome: { status: supported, since: "85" }
+      safari: { status: supported, since: "16.4" }
+      firefox: { status: supported, since: "93" }
+      edge: { status: supported, since: "121" }
+      ios-safari: { status: supported, since: "16.4" }
+      android-chrome: { status: supported, since: "85" }
+      samsung-internet: { status: supported, since: "14.0" }
+      opera: { status: supported, since: "71" }
+  - subject: format:jxl
+    support:
+      chrome: { status: unsupported, notes: "Behind a flag in 91-109; flag removed in 110." }
+      safari: { status: supported, since: "17.0" }
+      firefox: { status: partial, notes: "Behind the image.jxl.enabled flag in Nightly builds only." }
+      edge: { status: unsupported }
+      ios-safari: { status: supported, since: "17.0" }
+      android-chrome: { status: unsupported }
+      samsung-internet: { status: unsupported, notes: "Follows Chromium; JXL flag removed in Chrome 110." }
+      opera: { status: unsupported, notes: "Follows Chromium; JXL flag removed in Chrome 110." }
+  - subject: format:heic
+    support:
+      chrome: { status: unsupported }
+      safari: { status: partial, since: "17.0", notes: "Decoded only on Apple devices with hardware/OS HEIF support." }
+      firefox: { status: unsupported }
+      edge: { status: unsupported }
+      ios-safari: { status: partial, since: "17.0", notes: "Decoded only on Apple devices with hardware/OS HEIF support." }
+      android-chrome: { status: unsupported }
+      samsung-internet: { status: unsupported }
+      opera: { status: unsupported }
+  - subject: format:svg
+    support:
+      chrome: { status: supported, since: "4" }
+      safari: { status: supported, since: "3.2" }
+      firefox: { status: supported, since: "3" }
+      edge: { status: supported, since: "12" }
+      ios-safari: { status: supported, since: "3.2" }
+      android-chrome: { status: supported, since: "18" }
+      samsung-internet: { status: supported, since: "4" }
+      opera: { status: supported, since: "15" }
+  - subject: format:bmp
+    support:
+      chrome: { status: supported, since: "1" }
+      safari: { status: supported, since: "1" }
+      firefox: { status: supported, since: "1" }
+      edge: { status: supported, since: "12" }
+      ios-safari: { status: supported, since: "1" }
+      android-chrome: { status: supported, since: "18" }
+      samsung-internet: { status: supported, since: "4" }
+      opera: { status: supported, since: "15" }
+  - subject: format:ico
+    support:
+      chrome: { status: supported, since: "1" }
+      safari: { status: supported, since: "1" }
+      firefox: { status: supported, since: "1" }
+      edge: { status: supported, since: "12" }
+      ios-safari: { status: supported, since: "1" }
+      android-chrome: { status: supported, since: "18" }
+      samsung-internet: { status: supported, since: "4" }
+      opera: { status: supported, since: "15" }
+  - subject: format:tiff
+    support:
+      chrome: { status: unsupported }
+      safari: { status: supported, since: "1" }
+      firefox: { status: unsupported }
+      edge: { status: unsupported }
+      ios-safari: { status: supported, since: "1" }
+      android-chrome: { status: unsupported }
+      samsung-internet: { status: unsupported }
+      opera: { status: unsupported }
+  - subject: format:apng
+    support:
+      chrome: { status: supported, since: "59" }
+      safari: { status: supported, since: "8" }
+      firefox: { status: supported, since: "3" }
+      edge: { status: supported, since: "79" }
+      ios-safari: { status: supported, since: "8" }
+      android-chrome: { status: supported, since: "59" }
+      samsung-internet: { status: supported, since: "7.2" }
+      opera: { status: supported, since: "46" }
+  - subject: format:jp2
+    support:
+      chrome: { status: unsupported }
+      safari: { status: unsupported, notes: "Supported in Safari 5–12 via macOS QuickTime; removed in Safari 13." }
+      firefox: { status: unsupported }
+      edge: { status: unsupported }
+      ios-safari: { status: unsupported, notes: "Supported in iOS 8–12; removed in iOS 13." }
+      android-chrome: { status: unsupported }
+      samsung-internet: { status: unsupported }
+      opera: { status: unsupported }
+  - subject: format:qoi
+    support:
+      chrome: { status: unsupported }
+      safari: { status: unsupported }
+      firefox: { status: unsupported }
+      edge: { status: unsupported }
+      ios-safari: { status: unsupported }
+      android-chrome: { status: unsupported }
+      samsung-internet: { status: unsupported }
+      opera: { status: unsupported }
+sources: [ref:caniuse-image-formats]
+reviewedAt: "2026-07-30"

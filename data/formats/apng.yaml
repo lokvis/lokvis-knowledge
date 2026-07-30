@@ -1,0 +1,18 @@
+id: format:apng
+version: 1.0.0
+domain: image
+name: Animated PNG
+extensions: [.apng]
+mimeTypes: [image/apng]
+spec:
+  organization: Mozilla
+  url: https://wiki.mozilla.org/APNG_Specification
+  status: de-facto
+features:
+  alpha: true
+  animation: true
+  lossless: true
+  progressive: false
+releasedAt: "2008-03-31"
+sources: [ref:apng-spec]
+reviewedAt: "2026-07-30"

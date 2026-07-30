@@ -1,0 +1,15 @@
+id: compat:image-browsers
+version: 1.0.0
+domain: image
+environments:
+  - env: chrome
+  - env: safari
+entries:
+  - subject: format:webp
+    support:
+      chrome: { status: supported, since: "32" }
+      safari: { status: supported, since: "14" }
+      # Violation: env "edge" used in support but not declared in environments
+      edge: { status: supported, since: "18" }
+sources: [ref:caniuse]
+reviewedAt: "2026-07-30"

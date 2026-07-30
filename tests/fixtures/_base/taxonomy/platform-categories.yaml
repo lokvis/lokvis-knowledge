@@ -1,0 +1,11 @@
+id: taxonomy:platform-categories
+version: 1.0.0
+terms:
+  - key: social
+    label: Social
+    definition: "Social platform."
+  - key: ecommerce
+    label: E-commerce
+    definition: "E-commerce platform."
+sources: [ref:lokvis-editorial]
+reviewedAt: "2026-07-30"

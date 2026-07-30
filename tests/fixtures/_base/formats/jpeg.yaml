@@ -1,0 +1,15 @@
+id: format:jpeg
+version: 1.0.0
+domain: image
+name: JPEG
+extensions: [.jpg, .jpeg]
+mimeTypes: [image/jpeg]
+spec:
+  organization: W3C
+  url: https://www.w3.org/Graphics/JPEG/
+  status: standard
+features:
+  lossy: true
+  progressive: true
+sources: [ref:jpeg-spec]
+reviewedAt: "2026-07-30"

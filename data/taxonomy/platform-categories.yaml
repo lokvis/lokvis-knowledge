@@ -1,0 +1,20 @@
+id: taxonomy:platform-categories
+version: 1.0.0
+terms:
+  - key: social-media
+    label: Social media
+    definition: "Consumer social networking and content-sharing platforms."
+  - key: e-commerce
+    label: E-commerce
+    definition: "Online storefront and marketplace platforms."
+  - key: messaging
+    label: Messaging
+    definition: "Instant messaging and communication platforms."
+  - key: video-platform
+    label: Video platform
+    definition: "Video hosting and streaming platforms."
+  - key: web-standard
+    label: Web standard
+    definition: "Cross-site web conventions (favicons, email attachments, OG images)."
+sources: [ref:lokvis-editorial]
+reviewedAt: "2026-07-30"

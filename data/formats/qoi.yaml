@@ -1,0 +1,16 @@
+id: format:qoi
+version: 1.0.0
+domain: image
+name: Quite OK Image
+extensions: [.qoi]
+mimeTypes: [image/x-qoi]
+spec:
+  organization: Dominic Szablewski
+  url: https://qoiformat.org/
+  status: de-facto
+features:
+  alpha: true
+  lossless: true
+releasedAt: "2022-11-27"
+sources: [ref:qoi-spec]
+reviewedAt: "2026-07-30"

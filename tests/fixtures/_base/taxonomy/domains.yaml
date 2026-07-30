@@ -1,0 +1,11 @@
+id: taxonomy:domains
+version: 1.0.0
+terms:
+  - key: image
+    label: Image
+    definition: "Image domain."
+  - key: video
+    label: Video
+    definition: "Video domain."
+sources: [ref:lokvis-editorial]
+reviewedAt: "2026-07-30"

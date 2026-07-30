@@ -1,0 +1,32 @@
+id: platform:youtube
+version: 1.0.0
+name: YouTube
+category: video-platform
+specVersion: "2026.07"
+specs:
+  - key: thumbnail
+    kind: image
+    recommendedSize: { width: 1280, height: 720 }
+    minSize: { width: 640, height: 360 }
+    aspectRatio: "16:9"
+    acceptedFormats: [format:jpeg, format:png, format:gif, format:bmp]
+    maxFileSize: 2097152
+  - key: channel-profile-photo
+    kind: image
+    recommendedSize: { width: 800, height: 800 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png, format:gif, format:bmp]
+    notes: "Renders at 98x98 px; animated GIFs are not accepted."
+  - key: channel-banner
+    kind: image
+    recommendedSize: { width: 2560, height: 1440 }
+    minSize: { width: 2048, height: 1152 }
+    aspectRatio: "16:9"
+    acceptedFormats: [format:jpeg, format:png, format:gif, format:bmp]
+    maxFileSize: 6291456
+changelog:
+  - specVersion: "2026.07"
+    date: "2026-07-15"
+    changes: "Initial snapshot."
+sources: [ref:youtube]
+reviewedAt: "2026-07-30"

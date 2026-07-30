@@ -1,0 +1,67 @@
+name: Stale Review Check
+
+on:
+  schedule:
+    # 08:00 UTC on the 1st of each month
+    - cron: '0 8 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  stale-report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Generate stale report
+        id: report
+        run: |
+          node scripts/stale-report.mjs --out stale-report.md > stale-stdout.txt
+          # Surface the issue title emitted by the script
+          ISSUE_TITLE=$(grep '^ISSUE_TITLE=' stale-stdout.txt | head -1 | cut -d= -f2-)
+          HAS_ENTRIES=$(grep -c '^| `' stale-report.md || true)
+          echo "issue_title=${ISSUE_TITLE}" >> "$GITHUB_OUTPUT"
+          echo "has_entries=${HAS_ENTRIES}" >> "$GITHUB_OUTPUT"
+          cat stale-stdout.txt
+
+      - name: Search for existing open issue
+        id: existing
+        if: steps.report.outputs.has_entries != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Look for an open issue whose title starts with "Stale review report"
+          EXISTING=$(gh issue list --state open --search "Stale review report in:title" --json number,title --jq '.[0].number // ""')
+          echo "existing_number=${EXISTING}" >> "$GITHUB_OUTPUT"
+
+      - name: Create or update stale issue
+        if: steps.report.outputs.has_entries != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TITLE="${{ steps.report.outputs.issue_title }}"
+          EXISTING="${{ steps.existing.outputs.existing_number }}"
+          if [ -n "$EXISTING" ]; then
+            echo "Updating existing issue #$EXISTING ($TITLE)"
+            gh issue edit "$EXISTING" --title "$TITLE" --body-file stale-report.md
+          else
+            echo "Creating new issue: $TITLE"
+            gh issue create \
+              --title "$TITLE" \
+              --body-file stale-report.md
+          fi
+
+      - name: No stale records
+        if: steps.report.outputs.has_entries == '0'
+        run: echo "No stale records this cycle — no issue created."

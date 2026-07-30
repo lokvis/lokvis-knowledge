@@ -1,0 +1,29 @@
+id: platform:facebook
+version: 1.0.0
+name: Facebook
+category: social-media
+specVersion: "2026.07"
+specs:
+  - key: cover-photo
+    kind: image
+    recommendedSize: { width: 851, height: 315 }
+    acceptedFormats: [format:jpeg, format:png]
+    notes: "Displays at 820x312 px on computers and 640x360 px on smartphones; sRGB JPEG files smaller than 100 KB load with the least compression."
+  - key: profile-photo
+    kind: image
+    recommendedSize: { width: 176, height: 176 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png]
+    notes: "Displays at 176x176 px on computers and 196x196 px on smartphones."
+  - key: feed-image
+    kind: image
+    recommendedSize: { width: 1200, height: 630 }
+    aspectRatio: "1.91:1"
+    acceptedFormats: [format:jpeg, format:png, format:gif]
+    notes: "Server re-encodes uploads."
+changelog:
+  - specVersion: "2026.07"
+    date: "2026-07-15"
+    changes: "Initial snapshot."
+sources: [ref:facebook]
+reviewedAt: "2026-07-30"

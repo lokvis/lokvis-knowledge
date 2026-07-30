@@ -1,0 +1,22 @@
+id: platform:wechat
+version: 1.0.0
+name: WeChat
+category: messaging
+specVersion: "2026.07"
+specs:
+  - key: article-cover
+    kind: image
+    recommendedSize: { width: 900, height: 383 }
+    acceptedFormats: [format:jpeg, format:png, format:gif, format:bmp]
+    maxFileSize: 10485760
+  - key: article-image
+    kind: image
+    acceptedFormats: [format:jpeg, format:png, format:gif, format:bmp]
+    maxFileSize: 10485760
+    notes: "Asset upload API accepts bmp, png, jpeg, jpg, and gif up to 10 MB."
+changelog:
+  - specVersion: "2026.07"
+    date: "2026-07-15"
+    changes: "Initial snapshot."
+sources: [ref:wechat]
+reviewedAt: "2026-07-30"

@@ -1,0 +1,32 @@
+id: platform:favicon
+version: 1.0.0
+name: Favicon
+category: web-standard
+specVersion: "2026.07"
+specs:
+  - key: favicon-ico
+    kind: image
+    recommendedSize: { width: 32, height: 32 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:ico]
+    notes: "A single ICO container may embed multiple sizes (16x16, 32x32, 48x48)."
+  - key: favicon-png
+    kind: image
+    recommendedSize: { width: 32, height: 32 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:png]
+  - key: favicon-svg
+    kind: image
+    acceptedFormats: [format:svg]
+    notes: "Scalable; not supported by all browsers as a favicon source."
+  - key: apple-touch-icon
+    kind: image
+    recommendedSize: { width: 180, height: 180 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:png]
+changelog:
+  - specVersion: "2026.07"
+    date: "2026-07-15"
+    changes: "Initial snapshot."
+sources: [ref:favicon]
+reviewedAt: "2026-07-30"

@@ -1,0 +1,24 @@
+id: format:bmp
+version: 1.0.0
+domain: image
+name: BMP
+extensions: [.bmp, .dib]
+mimeTypes: [image/bmp]
+spec:
+  organization: Microsoft
+  url: https://learn.microsoft.com/en-us/windows/win32/gdi/bitmap-storage
+  status: de-facto
+features:
+  alpha: true
+  animation: false
+  lossy: false
+  lossless: true
+  hdr: false
+  exif: false
+  icc-profile: true
+limits:
+  maxBitDepth: 32
+compression:
+  lossless: { algorithm: RLE }
+sources: [ref:bmp-spec]
+reviewedAt: "2026-07-30"

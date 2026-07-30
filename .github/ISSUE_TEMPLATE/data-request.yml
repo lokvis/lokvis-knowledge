@@ -1,0 +1,67 @@
+name: 新增数据 (Data Request)
+description: 申请新增格式 / 平台 / 兼容性条目。须先确认来源已登记。
+title: "新增: <模块>/<建议 id> - <一句话>"
+labels: ["data-request", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        申请新增条目前请先确认：
+        1. 该条目属**客观事实**而非观点（"AVIF 支持 alpha 通道" ✅ / "应该用 AVIF" ❌）
+        2. 至少一条 S1–S4 来源（不接受论坛/博客/AI 作为唯一来源）
+        3. 若需新的 taxonomy 键，先在 issue 标题注明 `[taxonomy]`
+  - type: dropdown
+    id: module
+    attributes:
+      label: 目标模块
+      options:
+        - formats（图像格式）
+        - platforms（平台规格）
+        - compatibility（兼容性矩阵）
+        - benchmarks（基准数据，通常由机器人 PR）
+        - taxonomy（分类键）
+        - references（来源登记）
+    validations:
+      required: true
+  - type: input
+    id: id
+    attributes:
+      label: 建议记录 id
+      description: 形如 `format:apng` / `platform:threads`；ID 一经发布永不更名
+      placeholder: "format:apng"
+    validations:
+      required: true
+  - type: textarea
+    id: facts
+    attributes:
+      label: 拟录入事实
+      description: |
+        列出该条目应包含的结构化事实（字段 + 值）。无需写完整 YAML，但应足以让贡献者据此补全。
+        示例：
+        - features.animation: true
+        - features.lossless: false
+        - mimeType: image/apng
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: 来源（必填，S1–S4）
+      description: |
+        每条来源单独一行。若来源尚未在 `data/references/` 登记，请同时勾选下方"需新增 reference"。
+        示例：
+        - S1 PNG 1st Edition — https://www.w3.org/TR/png/
+        - S3 caniuse — https://caniuse.com/apng
+    validations:
+      required: true
+  - type: checkboxes
+    id: refs
+    attributes:
+      label: 来源登记状态
+      options:
+        - label: 上述来源已在 `data/references/` 登记
+        - label: 需要新增 reference 记录（我会一并提交 PR / 已开 issue）
+  - type: textarea
+    id: notes
+    attributes:
+      label: 补充说明（可选）

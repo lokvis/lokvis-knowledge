@@ -1,0 +1,17 @@
+id: format:png
+version: 1.0.0
+domain: image
+name: PNG
+extensions: [.png]
+mimeTypes: [image/png]
+spec:
+  organization: W3C
+  url: https://www.w3.org/TR/png/
+  status: standard
+features:
+  alpha: true
+  animation: false
+  lossless: true
+# Violation: source ref does not exist in references/
+sources: [ref:nonexistent]
+reviewedAt: "2026-07-30"

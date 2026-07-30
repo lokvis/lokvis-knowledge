@@ -1,0 +1,29 @@
+id: platform:x-twitter
+version: 1.0.0
+aliases: [platform:twitter]
+name: X (Twitter)
+category: social-media
+specVersion: "2026.07"
+specs:
+  - key: profile-photo
+    kind: image
+    recommendedSize: { width: 400, height: 400 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png, format:gif, format:webp]
+    maxFileSize: 2097152
+  - key: header-photo
+    kind: image
+    recommendedSize: { width: 1500, height: 500 }
+    aspectRatio: "3:1"
+    acceptedFormats: [format:jpeg, format:png, format:gif, format:webp]
+  - key: post-image
+    kind: image
+    acceptedFormats: [format:jpeg, format:png, format:gif, format:webp]
+    maxFileSize: 5242880
+    notes: "Animated GIFs are converted server-side."
+changelog:
+  - specVersion: "2026.07"
+    date: "2026-07-15"
+    changes: "Initial snapshot."
+sources: [ref:x-twitter]
+reviewedAt: "2026-07-30"

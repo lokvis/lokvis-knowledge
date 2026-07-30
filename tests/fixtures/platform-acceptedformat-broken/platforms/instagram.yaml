@@ -1,0 +1,17 @@
+id: platform:instagram
+version: 1.0.0
+name: Instagram
+category: social
+specVersion: "2026.01"
+specs:
+  - key: post
+    kind: image
+    # Violation: acceptedFormat "format:nonexistent" is not a registered format
+    acceptedFormats: [format:jpeg, format:nonexistent]
+    maxFileSize: 30000000
+changelog:
+  - specVersion: "2026.01"
+    date: "2026-07-30"
+    changes: "Initial snapshot."
+sources: [ref:instagram]
+reviewedAt: "2026-07-30"

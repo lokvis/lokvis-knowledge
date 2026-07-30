@@ -1,0 +1,20 @@
+id: format:svg
+version: 1.0.0
+domain: image
+name: SVG
+extensions: [.svg, .svgz]
+mimeTypes: [image/svg+xml]
+spec:
+  organization: W3C
+  url: https://www.w3.org/TR/SVG2/
+  status: standard
+features:
+  vector: true
+  alpha: true
+  animation: true
+  lossy: false
+  lossless: true
+  exif: false
+releasedAt: "2001-09-04"
+sources: [ref:svg-spec]
+reviewedAt: "2026-07-30"

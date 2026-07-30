@@ -1,0 +1,18 @@
+id: format:jp2
+version: 1.0.0
+domain: image
+name: JPEG 2000
+extensions: [.jp2, .j2k, .j2c]
+mimeTypes: [image/jp2]
+spec:
+  organization: ISO/IEC
+  url: https://www.itu.int/rec/T-REC-T.800-200208-I
+  status: standard
+features:
+  alpha: true
+  lossy: true
+  lossless: true
+  progressive: true
+releasedAt: "2000-12-01"
+sources: [ref:jp2-spec]
+reviewedAt: "2026-07-30"

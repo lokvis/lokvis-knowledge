@@ -1,0 +1,14 @@
+id: compat:image-browsers
+version: 1.0.0
+domain: image
+environments:
+  - env: chrome
+  - env: safari
+entries:
+  - subject: format:webp
+    support:
+      # Violation: status=partial requires notes (schema if-then), but notes omitted
+      chrome: { status: partial, since: "32" }
+      safari: { status: supported, since: "14" }
+sources: [ref:caniuse]
+reviewedAt: "2026-07-30"

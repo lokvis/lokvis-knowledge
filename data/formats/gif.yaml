@@ -1,0 +1,28 @@
+id: format:gif
+version: 1.0.0
+domain: image
+name: GIF
+extensions: [.gif]
+mimeTypes: [image/gif]
+spec:
+  organization: CompuServe
+  url: https://www.w3.org/Graphics/GIF/spec-gif89a.txt
+  status: de-facto
+features:
+  alpha: false
+  animation: true
+  lossy: false
+  lossless: true
+  hdr: false
+  exif: false
+  icc-profile: false
+  interlacing: true
+limits:
+  maxWidth: 65535
+  maxHeight: 65535
+  maxBitDepth: 8
+compression:
+  lossless: { algorithm: LZW }
+releasedAt: "1987-06-15"
+sources: [ref:gif-spec]
+reviewedAt: "2026-07-30"

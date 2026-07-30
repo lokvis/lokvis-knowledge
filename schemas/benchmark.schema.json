@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lokvis.com/schemas/benchmark.schema.json",
+  "title": "Lokvis Knowledge — Benchmark (CI-generated)",
+  "type": "object",
+  "required": ["id", "version", "suite", "runner", "corpus", "results", "generatedAt", "sources", "reviewedAt"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "pattern": "^benchmark:[a-z0-9]+(-[a-z0-9]+)*$" },
+    "version": { "$ref": "#/$defs/semver" },
+    "suite": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "runner": {
+      "type": "object",
+      "required": ["engine", "engineVersion", "environment", "hardwareClass"],
+      "additionalProperties": false,
+      "properties": {
+        "engine": { "type": "string" },
+        "engineVersion": { "type": "string" },
+        "environment": { "type": "string" },
+        "hardwareClass": { "type": "string" }
+      }
+    },
+    "corpus": {
+      "type": "object",
+      "required": ["name", "sourceRef"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "imageCount": { "type": "number" },
+        "sourceRef": { "type": "string", "pattern": "^ref:[a-z0-9]+(-[a-z0-9]+)*$" }
+      }
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["operation", "metrics"],
+        "additionalProperties": false,
+        "properties": {
+          "operation": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+          "from": { "type": "string", "pattern": "^format:[a-z0-9]+(-[a-z0-9]+)*$" },
+          "to": { "type": "string", "pattern": "^format:[a-z0-9]+(-[a-z0-9]+)*$" },
+          "quality": { "type": "number" },
+          "params": { "type": "object" },
+          "metrics": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": { "type": "number" }
+          }
+        }
+      }
+    },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^ref:[a-z0-9]+(-[a-z0-9]+)*$" }
+    },
+    "reviewedAt": { "$ref": "#/$defs/isoDate" }
+  },
+  "$defs": {
+    "semver": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "isoDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  }
+}

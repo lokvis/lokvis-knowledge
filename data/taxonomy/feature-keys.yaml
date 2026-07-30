@@ -1,0 +1,41 @@
+id: taxonomy:feature-keys
+version: 1.0.0
+terms:
+  - key: alpha
+    label: Alpha channel
+    definition: "Per-pixel transparency support."
+  - key: animation
+    label: Animation
+    definition: "Multiple frames in a single file."
+  - key: lossy
+    label: Lossy compression
+    definition: "Compression that discards image information."
+  - key: lossless
+    label: Lossless compression
+    definition: "Compression that preserves all image information."
+  - key: hdr
+    label: HDR / wide gamut
+    definition: "High dynamic range or >8-bit per channel color."
+  - key: exif
+    label: EXIF metadata
+    definition: "Embedded EXIF metadata blocks."
+  - key: icc-profile
+    label: ICC profile
+    definition: "Embedded ICC color profile."
+  - key: progressive
+    label: Progressive decoding
+    definition: "Image can be rendered at increasing detail while loading."
+  - key: interlacing
+    label: Interlacing
+    definition: "Non-sequential scanline storage for progressive display."
+  - key: vector
+    label: Vector graphics
+    definition: "Resolution-independent geometric description instead of pixels."
+  - key: layers
+    label: Layers
+    definition: "Multiple stacked image layers in one file."
+  - key: multi-page
+    label: Multi-page
+    definition: "Multiple independent images/pages in one file."
+sources: [ref:lokvis-editorial]
+reviewedAt: "2026-07-30"

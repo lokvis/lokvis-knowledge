@@ -1,0 +1,28 @@
+id: format:jpeg
+version: 1.0.0
+domain: image
+name: JPEG
+extensions: [.jpg, .jpeg]
+mimeTypes: [image/jpeg]
+spec:
+  organization: ITU-T / ISO/IEC
+  url: https://www.itu.int/rec/T-REC-T.81
+  status: standard
+features:
+  alpha: false
+  animation: false
+  lossy: true
+  lossless: false
+  hdr: false
+  exif: true
+  icc-profile: true
+  progressive: true
+limits:
+  maxWidth: 65535
+  maxHeight: 65535
+  maxBitDepth: 12
+compression:
+  lossy: { algorithm: DCT }
+releasedAt: "1992-09-18"
+sources: [ref:jpeg-spec]
+reviewedAt: "2026-07-30"

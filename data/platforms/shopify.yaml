@@ -1,0 +1,26 @@
+id: platform:shopify
+version: 1.0.0
+name: Shopify
+category: e-commerce
+specVersion: "2026.07"
+specs:
+  - key: product-image
+    kind: image
+    recommendedSize: { width: 2048, height: 2048 }
+    maxSize: { width: 4472, height: 4472 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png, format:webp, format:heic, format:gif]
+    maxFileSize: 20971520
+    notes: "Maximum 20 megapixels per image."
+  - key: collection-image
+    kind: image
+    maxSize: { width: 4472, height: 4472 }
+    acceptedFormats: [format:jpeg, format:png, format:webp, format:heic, format:gif]
+    maxFileSize: 20971520
+    notes: "Maximum 20 megapixels per image."
+changelog:
+  - specVersion: "2026.07"
+    date: "2026-07-15"
+    changes: "Initial snapshot."
+sources: [ref:shopify]
+reviewedAt: "2026-07-30"

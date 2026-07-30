@@ -1,0 +1,29 @@
+id: taxonomy:feature-keys
+version: 1.0.0
+terms:
+  - key: alpha
+    label: Alpha channel
+    definition: "Supports alpha transparency."
+  - key: animation
+    label: Animation
+    definition: "Supports animation."
+  - key: lossy
+    label: Lossy compression
+    definition: "Supports lossy compression."
+  - key: lossless
+    label: Lossless compression
+    definition: "Supports lossless compression."
+  - key: progressive
+    label: Progressive decoding
+    definition: "Supports progressive decoding."
+  - key: hdr
+    label: High dynamic range
+    definition: "Supports HDR."
+  - key: exif
+    label: EXIF metadata
+    definition: "Supports EXIF metadata."
+  - key: icc-profile
+    label: ICC color profile
+    definition: "Supports ICC color profiles."
+sources: [ref:lokvis-editorial]
+reviewedAt: "2026-07-30"

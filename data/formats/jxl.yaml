@@ -1,0 +1,24 @@
+id: format:jxl
+version: 1.0.0
+domain: image
+name: JPEG XL
+extensions: [.jxl]
+mimeTypes: [image/jxl]
+spec:
+  organization: ISO/IEC
+  url: https://www.iso.org/standard/77977.html
+  status: standard
+features:
+  alpha: true
+  animation: true
+  lossy: true
+  lossless: true
+  hdr: true
+  exif: true
+  icc-profile: true
+  progressive: true
+compression:
+  lossy: { algorithm: VarDCT }
+  lossless: { algorithm: Modular }
+sources: [ref:jxl-spec]
+reviewedAt: "2026-07-30"

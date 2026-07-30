@@ -1,0 +1,23 @@
+id: taxonomy:env-keys
+version: 1.0.0
+terms:
+  - key: chrome
+    label: Chrome
+    definition: "Chrome desktop."
+  - key: safari
+    label: Safari
+    definition: "Safari macOS."
+  - key: firefox
+    label: Firefox
+    definition: "Firefox desktop."
+  - key: edge
+    label: Edge
+    definition: "Edge desktop."
+  - key: ios-safari
+    label: iOS Safari
+    definition: "Safari on iOS."
+  - key: android-chrome
+    label: Chrome Android
+    definition: "Chrome on Android."
+sources: [ref:lokvis-editorial]
+reviewedAt: "2026-07-30"

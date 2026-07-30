@@ -1,0 +1,26 @@
+id: format:avif
+version: 1.0.0
+domain: image
+name: AVIF
+extensions: [.avif]
+mimeTypes: [image/avif]
+spec:
+  organization: Alliance for Open Media
+  url: https://aomediacodec.github.io/av1-avif/
+  status: standard
+features:
+  alpha: true
+  animation: true
+  lossy: true
+  lossless: true
+  hdr: true
+  exif: true
+  icc-profile: true
+  progressive: false
+limits:
+  maxBitDepth: 12
+compression:
+  lossy: { algorithm: AV1 }
+  lossless: { algorithm: AV1-Lossless }
+sources: [ref:avif-spec]
+reviewedAt: "2026-07-30"

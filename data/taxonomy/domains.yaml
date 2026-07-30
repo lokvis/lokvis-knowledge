@@ -1,0 +1,17 @@
+id: taxonomy:domains
+version: 1.0.0
+terms:
+  - key: image
+    label: Image
+    definition: "Raster and vector still-image file formats."
+  - key: pdf
+    label: PDF / Document
+    definition: "Paginated document formats."
+  - key: video
+    label: Video
+    definition: "Moving-picture container and codec formats."
+  - key: audio
+    label: Audio
+    definition: "Sound container and codec formats."
+sources: [ref:lokvis-editorial]
+reviewedAt: "2026-07-30"
