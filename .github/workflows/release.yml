@@ -30,7 +30,12 @@ jobs:
             v[0-9]*.[0-9]*.[0-9]*) ;;
             *) echo "Invalid tag: $TAG" >&2; exit 1 ;;
           esac
-          npm version --no-git-tag-version "${TAG#v}"
+          CURRENT=$(node -p "require('./package.json').version")
+          if [ "$CURRENT" != "${TAG#v}" ]; then
+            npm version --no-git-tag-version "${TAG#v}"
+          else
+            echo "Version already $CURRENT, no sync needed"
+          fi
 
       - name: Validate data
         run: pnpm validate
