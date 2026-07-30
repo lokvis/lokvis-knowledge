@@ -24,9 +24,10 @@
 
 ## W1 仓库上线准备（4h）
 
-### W1.1 git 初始提交与分支策略 — 0.5h
+### W1.1 git 初始提交与分支策略 — 0.5h ✅
 - **执行思路**：在 lokvis-knowledge 仓 `git add` 全部骨架/数据/CI 文件（packages/ 已 gitignore，确认 `git status` 无生成物）；单次初始提交（如 `feat: repo skeleton, image-domain seed data, CI pipeline`）；确立分支策略：`main` 保护 + feature 分支 PR，与 open/cloud 保持一致。
 - **验收**：`git log` 有初始提交；`pnpm ci` 在干净 clone 下通过。
+- **完成（2026-07-30）**：初始提交 `6be849e`（105 files, 3483 insertions）；`npm run ci` 全绿（51 records / 13 tests pass）。后续 refactor 提交 `8af2907` 清除 build.mjs 三处 workaround。
 
 ### W1.2 GitHub 仓库创建与推送 — 1h
 - **执行思路**：在 lokvis org 下创建 `lokvis-knowledge` 公开仓；推送 main；开启 branch protection（require PR + require ci.yml status check）；仓库描述/topics（knowledge-graph、cc-by-4.0、image-formats）。**推送等对外操作前先与 maintainer 确认账号与 org 权限。**
@@ -36,9 +37,10 @@
 - **执行思路**：确认 `@lokvis` npm org 有发布权（open 已发包，复用同一 org）；生成 granular token（仅 5 个 data 包 publish 权限）；写入 GitHub repo secret `NPM_TOKEN`。
 - **验收**：`npm access ls-packages` 可见 scope；secret 已配置。
 
-### W1.4 PR / Issue 模板 + CODEOWNERS — 1h
+### W1.4 PR / Issue 模板 + CODEOWNERS — 1h ✅
 - **执行思路**：`.github/PULL_REQUEST_TEMPLATE.md` 直接内嵌 CONTRIBUTING 的 5 项检查单（Facts-only／来源登记／taxonomy 键／specVersion／reviewedAt）；Issue 模板两类：`data-correction.yml`（字段级纠错，必填 sources）、`data-request.yml`(新增条目申请)；CODEOWNERS 指定 data/ 目录 maintainer。
 - **验收**：新建 PR/Issue 时模板自动加载。
+- **完成（2026-07-30）**：`.github/PULL_REQUEST_TEMPLATE.md`、`.github/ISSUE_TEMPLATE/data-correction.yml`、`.github/ISSUE_TEMPLATE/data-request.yml`、`.github/CODEOWNERS` 已就位。
 
 ### W1.5 首次发布 v0.1.0 演练 — 1h
 - **执行思路**：先本地 `pnpm ci` + `npm publish --dry-run`（逐包检查 files 列表与 dist 内容）；确认无误后打 tag `v0.1.0` 推送，观察 release.yml 全流程；验证 npm 上五包可安装、GitHub Release 附件完整。若失败，修复后 tag `v0.1.1` 重跑（不复用失败 tag）。
@@ -49,22 +51,25 @@
 
 ## W2 工具链补全（7.5h）
 
-### W2.1 index.d.ts 类型生成 — 2h
+### W2.1 index.d.ts 类型生成 — 2h ✅
 - **执行思路**：build.mjs 中接入 `json-schema-to-typescript`：每模块由对应 schema 生成记录类型（`FormatRecord` 等），再手写 bundle 包装类型 `KnowledgeBundle<T>`（module/version/records/references）；输出 `dist/index.d.ts` 并在生成的 package.json 加 `types` 字段；devDependencies 增加该工具。注意 schema 中 `propertyNames`/`if-then` 生成效果需人工核对，必要时对 features/support 字段用 `Record<string, boolean>`/`Record<string, SupportEntry>` 手写覆盖。
 - **验收**：cloud 侧 `import formats from '@lokvis/data-formats'` 获得完整类型提示；`tsc --noEmit` 对产物无错。
+- **完成（2026-07-30）**：5 个包均生成 `dist/index.d.ts` + `types` 字段；`SupportEntry` 通过 `schemas/compatibility.schema.json` 的 `$defs/supportEntry` + `$ref` 自然生成（非手写覆盖）；`ReferenceRecord`/`KnowledgeBundle<T>` 为手写包装类型（不对应单一 schema，属合理设计）；`tsc --noEmit --strict` 通过。
 
-### W2.2 stale 巡检独立 workflow — 1.5h
+### W2.2 stale 巡检独立 workflow — 1.5h ✅
 - **执行思路**：新建 `scripts/stale-report.mjs`（复用 validate 的加载逻辑，仅输出超期记录清单及月龄）；`.github/workflows/stale-check.yml` 每月 1 日 cron 运行，有超期记录时通过 `gh issue create`（或 peter-evans/create-issue-from-file）开 issue，标题含年月、正文为清单表格；重复运行需先查同名 open issue 避免刷屏。
 - **验收**：手动 workflow_dispatch 触发可生成/更新 issue；无超期时不产生 issue。
+- **完成（2026-07-30）**：`scripts/stale-report.mjs` + `.github/workflows/stale-check.yml`（cron `0 8 1 * *` + workflow_dispatch）就位；workflow 通过 `gh issue list --search "Stale review report in:title"` 查重后 create/edit；本地运行输出 `No stale records`（种子数据 reviewedAt 均为 2026-07-30）；`--out` 生成 markdown 表格供 issue 正文。
 
 ### W2.3 CHANGELOG 自动化（Release Please 评估） — 2h ✅
 - **执行思路**：评估两个方案后择一落地：a) release-please-action（要求 conventional commits，自动版本 PR，合并即打 tag——需把 release.yml 触发器与其衔接）；b) 保持手动 tag，release.yml 已有 `generate_release_notes: true`，仅补 `CHANGELOG.md` 由 Release Notes 同步。数据仓提交粒度小、贡献者少，倾向 b) 起步、贡献者变多后切 a)。结论写回本文档。
 - **验收**：发布流程文档化且演练一次；02-data-pipeline.md TODO 项清除。
 - **结论（2026-07-30）**：采用方案 b)。理由：① 数据仓提交为细粒度数据编辑，不符合 conventional commits 的 feature/fix 语义；② 贡献者少（maintainer 主导），无需自动版本 PR；③ release.yml 已启用 `generate_release_notes: true`，GitHub Releases 页即为权威 changelog。**不维护独立 `CHANGELOG.md`** 以避免重复。迁移至方案 a) 的触发条件：活跃贡献者 >5 人、发布频率 >月度、提交信息已规范化为 conventional commits。已清除 02-data-pipeline.md 对应 TODO。
 
-### W2.4 校验器负向测试 — 2h
+### W2.4 校验器负向测试 — 2h ✅
 - **执行思路**：`tests/fixtures/` 放置约 10 个故意违规样本（观点键、断链 source、taxonomy 未登记键、id≠文件名、partial 缺 notes、specVersion 与 changelog 不一致、重复 id 等）；`scripts/validate.mjs` 增加 `--dir` 参数支持指定数据根目录；`tests/validate.test.mjs` 用 node:test 断言每个 fixture 产生预期错误、种子数据零错误；ci.yml 增加 `node --test` 步骤。
 - **验收**：任意注释掉 validate.mjs 中一条规则会导致测试失败（规则均被覆盖）。
+- **完成（2026-07-30）**：12 个负向 fixtures（opinion-key/opinion-key-hyphenated/broken-source/taxonomy-unregistered-key/id-filename-mismatch/partial-missing-notes/specversion-changelog-mismatch/duplicate-id/schema-missing-required/compat-undeclared-env/platform-acceptedformat-broken/compat-subject-broken）；`validate.mjs` 导出 `runValidation({dataRoot})` 支持 `--dir`；ci.yml 含 `node --test` 步骤；13 项测试全部通过。
 
 ---
 
@@ -97,21 +102,24 @@
 
 ## W4 数据扩展与复核（7.5h）
 
-### W4.1 compat 环境扩展 — 1.5h
+### W4.1 compat 环境扩展 — 1.5h ✅
 - **执行思路**：taxonomy env-keys 增补 `samsung-internet`、`opera`；image-browsers.yaml 为 11 格式补两列支持数据（依据 caniuse）；注意 partial 必须带 notes 的 schema 约束。
 - **验收**：矩阵 11×8 全覆盖，校验通过。
+- **完成（2026-07-30）**：`data/taxonomy/env-keys.yaml` v1.1.0 增补 `samsung-internet`/`opera`；`data/compatibility/image-browsers.yaml` v1.2.0 实测 14 格式 × 8 环境全覆盖（0 缺失 cell），所有 partial 状态均带 notes；`pnpm validate` 通过。
 
-### W4.2 formats 增补（第二批） — 2h
+### W4.2 formats 增补（第二批） — 2h ✅
 - **执行思路**：增补 `apng`（独立条目还是并入 png 先做裁决：倾向独立条目 + png 侧不变，因 MIME/兼容性独立）、`jp2`（JPEG 2000，Safari 曾支持已移除）、`qoi`；同步 compat 矩阵行与 references；不确定的 limits 一律省略。
 - **验收**：新增条目均有 S1/S3 级来源；compat 同步更新。
+- **完成（2026-07-30）**：新增 `data/formats/{apng,jp2,qoi}.yaml` 三条目（apng 独立条目，png 侧不变）；对应 `data/references/{apng,jp2,qoi}-spec.yaml` 三条 S1 级来源（Mozilla APNG Spec / ISO/IEC T.800 / qoiformat.org）；compat 矩阵新增三行；caniuse 作为 S3 级交叉来源登记于 `ref:caniuse-image-formats`。
 
 ### W4.3 平台数据全量来源复核 — 3h
 - **执行思路**：逐平台打开登记的官方文档 URL，核对 8 个平台每个 spec 的尺寸/体积/格式数字；发现偏差按流程修正（specVersion 递增 + changelog + reviewedAt 更新）；URL 失效的更换并更新 reference 的 accessedAt。这是首批数据由 AI 辅助生成后的**必做人工核验**，合入 v0.2.0 前完成。
 - **验收**：8 个平台全部人工核验，PR 描述列出核对结论（含"无偏差"记录）。
 
-### W4.4 季度复核 SOP — 1h
+### W4.4 季度复核 SOP — 1h ✅
 - **执行思路**：在 02-data-pipeline.md 增补 SOP 小节：季度首月第一周执行，范围=高频变更平台（instagram/wechat/x-twitter/facebook）+ stale issue 清单；产出=复核 PR（哪怕零变更也更新 reviewedAt）；与 W2.2 stale issue 联动（复核完成即关闭 issue）。
 - **验收**：SOP 成文，首个季度复核排入日历/提醒。
+- **完成（2026-07-30）**：`docs/02-data-pipeline.md` §6 季度复核 SOP 已写入（触发/范围/执行步骤/产出/排期）；与 W2.2 stale-check issue 联动；首个季度复核排期定于 v0.2.0 发布前（W4.3 人工来源复核）。日历提醒需 maintainer 手动设置（外部操作）。
 
 ---
 
