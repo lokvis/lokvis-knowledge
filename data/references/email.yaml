@@ -1,6 +1,7 @@
 id: ref:email
-title: "RFC 2045 — Multipurpose Internet Mail Extensions (MIME) Part One"
-url: https://datatracker.ietf.org/doc/html/rfc2045
-publisher: IETF
+title: "Can I email — Image format support across email clients"
+url: https://www.caniemail.com
+publisher: caniemail.com
+license: MIT
 accessedAt: "2026-07-30"
-kind: official-doc
+kind: dataset

@@ -2,7 +2,7 @@ id: platform:email
 version: 1.0.0
 name: Email
 category: web-standard
-specVersion: "2026.07"
+specVersion: "2026.08"
 specs:
   - key: inline-image
     kind: image
@@ -16,5 +16,8 @@ changelog:
   - specVersion: "2026.07"
     date: "2026-07-15"
     changes: "Initial snapshot."
+  - specVersion: "2026.08"
+    date: "2026-07-30"
+    changes: "W4.3 review: reference replaced — RFC 2045 defines MIME structure but does not enumerate image-format support; switched to caniemail.com dataset (S3) which tracks per-client format support."
 sources: [ref:email]
 reviewedAt: "2026-07-30"

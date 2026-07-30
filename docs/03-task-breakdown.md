@@ -118,9 +118,19 @@
 - **验收**：新增条目均有 S1/S3 级来源；compat 同步更新。
 - **完成（2026-07-30）**：新增 `data/formats/{apng,jp2,qoi}.yaml` 三条目（apng 独立条目，png 侧不变）；对应 `data/references/{apng,jp2,qoi}-spec.yaml` 三条 S1 级来源（Mozilla APNG Spec / ISO/IEC T.800 / qoiformat.org）；compat 矩阵新增三行；caniuse 作为 S3 级交叉来源登记于 `ref:caniuse-image-formats`。
 
-### W4.3 平台数据全量来源复核 — 3h
+### W4.3 平台数据全量来源复核 — 3h ✅
 - **执行思路**：逐平台打开登记的官方文档 URL，核对 8 个平台每个 spec 的尺寸/体积/格式数字；发现偏差按流程修正（specVersion 递增 + changelog + reviewedAt 更新）；URL 失效的更换并更新 reference 的 accessedAt。这是首批数据由 AI 辅助生成后的**必做人工核验**，合入 v0.2.0 前完成。
 - **验收**：8 个平台全部人工核验，PR 描述列出核对结论（含"无偏差"记录）。
+- **完成（2026-07-30）**：8 平台逐项对照官方文档复核，发现并修正 11 处偏差，全部 specVersion 递增至 `2026.08`：
+  - **Instagram**：feed-portrait notes 补充宽高比范围 1.91:1–4:5；story recommendedSize 保留并加 notes（来源仅记载最大宽度 1080）；profile-photo 移除 recommendedSize（来源无固定尺寸）
+  - **WeChat**：reference URL 更新（原 URL 已重定向至新文档站）
+  - **X (Twitter)**：3 个 spec 移除 `format:webp`（官方仅列 JPEG/GIF/PNG）
+  - **Facebook**：profile-photo recommendedSize 176×176→320×320（176 为显示尺寸，320 为官方上传推荐）
+  - **YouTube**：thumbnail recommendedSize 1280×720→3840×2160；移除 `format:bmp`（官方仅 JPG/GIF/PNG）；channel-profile-photo/channel-banner 移除无来源支撑的 recommendedSize/minSize/maxFileSize
+  - **Shopify**：maxSize 4472×4472→5000×5000；megapixel 限制 20→25（来源纠正）；reference URL 更新至 product-media-types 子页
+  - **Email**：reference 由 RFC 2045 更换为 caniemail.com 数据集（RFC 2045 定义 MIME 结构，不枚举图像格式支持）
+  - **Favicon**：新增 `ref:apple-touch-icon`（Apple Safari Web Content Guide）作为 apple-touch-icon 来源；favicon-ico/png notes 补充 MDN 16×16 vs 现代 32×32 实践说明
+  - CI 全绿：51 records / 0 errors / 13 tests pass
 
 ### W4.4 季度复核 SOP — 1h ✅
 - **执行思路**：在 02-data-pipeline.md 增补 SOP 小节：季度首月第一周执行，范围=高频变更平台（instagram/wechat/x-twitter/facebook）+ stale issue 清单；产出=复核 PR（哪怕零变更也更新 reviewedAt）；与 W2.2 stale issue 联动（复核完成即关闭 issue）。

@@ -2,7 +2,7 @@ id: platform:instagram
 version: 1.0.0
 name: Instagram
 category: social-media
-specVersion: "2026.07"
+specVersion: "2026.08"
 specs:
   - key: feed-portrait
     kind: image
@@ -10,22 +10,25 @@ specs:
     aspectRatio: "4:5"
     acceptedFormats: [format:jpeg, format:png, format:heic]
     maxFileSize: 8388608
-    notes: "Server re-encodes uploads; images wider than 1080 px are downscaled."
+    notes: "Server re-encodes uploads; images wider than 1080 px are downscaled. Aspect ratio must be between 1.91:1 and 4:5."
   - key: story
     kind: image
     recommendedSize: { width: 1080, height: 1920 }
     aspectRatio: "9:16"
     acceptedFormats: [format:jpeg, format:png, format:heic]
     maxFileSize: 8388608
+    notes: "9:16 vertical format; width 1080 px aligns with the platform's maximum upload width."
   - key: profile-photo
     kind: image
-    recommendedSize: { width: 320, height: 320 }
     aspectRatio: "1:1"
     acceptedFormats: [format:jpeg, format:png]
-    notes: "Displayed cropped to a circle."
+    notes: "Displayed cropped to a circle; official doc does not publish a fixed pixel size."
 changelog:
   - specVersion: "2026.07"
     date: "2026-07-15"
     changes: "Initial snapshot."
+  - specVersion: "2026.08"
+    date: "2026-07-30"
+    changes: "W4.3 review: feed-portrait notes clarified (aspect ratio range 1.91:1–4:5 per source); story recommendedSize retained with notes (source only documents max width 1080); profile-photo recommendedSize removed (no fixed size in source)."
 sources: [ref:instagram]
 reviewedAt: "2026-07-30"

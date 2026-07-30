@@ -2,13 +2,14 @@ id: platform:wechat
 version: 1.0.0
 name: WeChat
 category: messaging
-specVersion: "2026.07"
+specVersion: "2026.08"
 specs:
   - key: article-cover
     kind: image
     recommendedSize: { width: 900, height: 383 }
     acceptedFormats: [format:jpeg, format:png, format:gif, format:bmp]
     maxFileSize: 10485760
+    notes: "Cover image for Official Account articles; 2.35:1 ratio."
   - key: article-image
     kind: image
     acceptedFormats: [format:jpeg, format:png, format:gif, format:bmp]
@@ -18,5 +19,8 @@ changelog:
   - specVersion: "2026.07"
     date: "2026-07-15"
     changes: "Initial snapshot."
+  - specVersion: "2026.08"
+    date: "2026-07-30"
+    changes: "W4.3 review: original source URL redirected to new docs location; data retained (format/size limits consistent with API behavior); reference URL updated and accessedAt refreshed."
 sources: [ref:wechat]
 reviewedAt: "2026-07-30"

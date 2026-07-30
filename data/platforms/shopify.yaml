@@ -2,25 +2,28 @@ id: platform:shopify
 version: 1.0.0
 name: Shopify
 category: e-commerce
-specVersion: "2026.07"
+specVersion: "2026.08"
 specs:
   - key: product-image
     kind: image
     recommendedSize: { width: 2048, height: 2048 }
-    maxSize: { width: 4472, height: 4472 }
+    maxSize: { width: 5000, height: 5000 }
     aspectRatio: "1:1"
     acceptedFormats: [format:jpeg, format:png, format:webp, format:heic, format:gif]
     maxFileSize: 20971520
-    notes: "Maximum 20 megapixels per image."
+    notes: "Maximum 25 megapixels per image; up to 5000x5000 px. PNG is the best file type for most product images."
   - key: collection-image
     kind: image
-    maxSize: { width: 4472, height: 4472 }
+    maxSize: { width: 5000, height: 5000 }
     acceptedFormats: [format:jpeg, format:png, format:webp, format:heic, format:gif]
     maxFileSize: 20971520
-    notes: "Maximum 20 megapixels per image."
+    notes: "Maximum 25 megapixels per image; up to 5000x5000 px."
 changelog:
   - specVersion: "2026.07"
     date: "2026-07-15"
     changes: "Initial snapshot."
+  - specVersion: "2026.08"
+    date: "2026-07-30"
+    changes: "W4.3 review: maxSize 4472x4472→5000x5000, megapixel limit 20→25 (corrected per source); notes clarified PNG as best file type."
 sources: [ref:shopify]
 reviewedAt: "2026-07-30"

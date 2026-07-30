@@ -2,19 +2,20 @@ id: platform:favicon
 version: 1.0.0
 name: Favicon
 category: web-standard
-specVersion: "2026.07"
+specVersion: "2026.08"
 specs:
   - key: favicon-ico
     kind: image
     recommendedSize: { width: 32, height: 32 }
     aspectRatio: "1:1"
     acceptedFormats: [format:ico]
-    notes: "A single ICO container may embed multiple sizes (16x16, 32x32, 48x48)."
+    notes: "MDN notes favicons are usually 16x16; 32x32 is the common modern practice. A single ICO container may embed multiple sizes (16x16, 32x32, 48x48)."
   - key: favicon-png
     kind: image
     recommendedSize: { width: 32, height: 32 }
     aspectRatio: "1:1"
     acceptedFormats: [format:png]
+    notes: "MDN lists GIF, PNG, ICO as usual favicon formats."
   - key: favicon-svg
     kind: image
     acceptedFormats: [format:svg]
@@ -24,9 +25,13 @@ specs:
     recommendedSize: { width: 180, height: 180 }
     aspectRatio: "1:1"
     acceptedFormats: [format:png]
+    notes: "Apple recommends 180x180 for iPhone Retina; 152x152 for iPad, 167x167 for iPad Pro."
 changelog:
   - specVersion: "2026.07"
     date: "2026-07-15"
     changes: "Initial snapshot."
-sources: [ref:favicon]
+  - specVersion: "2026.08"
+    date: "2026-07-30"
+    changes: "W4.3 review: added ref:apple-touch-icon source for apple-touch-icon spec (Apple Safari Web Content Guide); favicon-ico/favicon-png notes clarified re: MDN 16x16 vs modern 32x32 practice."
+sources: [ref:favicon, ref:apple-touch-icon]
 reviewedAt: "2026-07-30"

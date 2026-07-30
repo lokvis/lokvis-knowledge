@@ -2,7 +2,7 @@ id: platform:facebook
 version: 1.0.0
 name: Facebook
 category: social-media
-specVersion: "2026.07"
+specVersion: "2026.08"
 specs:
   - key: cover-photo
     kind: image
@@ -11,10 +11,10 @@ specs:
     notes: "Displays at 820x312 px on computers and 640x360 px on smartphones; sRGB JPEG files smaller than 100 KB load with the least compression."
   - key: profile-photo
     kind: image
-    recommendedSize: { width: 176, height: 176 }
+    recommendedSize: { width: 320, height: 320 }
     aspectRatio: "1:1"
     acceptedFormats: [format:jpeg, format:png]
-    notes: "Displays at 176x176 px on computers and 196x196 px on smartphones."
+    notes: "Official recommends 320x320 px for best quality; displays at 176x176 px on computers and 196x196 px on smartphones."
   - key: feed-image
     kind: image
     recommendedSize: { width: 1200, height: 630 }
@@ -25,5 +25,8 @@ changelog:
   - specVersion: "2026.07"
     date: "2026-07-15"
     changes: "Initial snapshot."
+  - specVersion: "2026.08"
+    date: "2026-07-30"
+    changes: "W4.3 review: profile-photo recommendedSize corrected from 176x176 (display size) to 320x320 (official upload recommendation)."
 sources: [ref:facebook]
 reviewedAt: "2026-07-30"
