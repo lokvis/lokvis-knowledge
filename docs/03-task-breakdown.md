@@ -70,6 +70,8 @@
 
 ## W3 Benchmark 管线（Phase 1.4，12h，主要在 lokvis-open 侧）
 
+> 与 `lokvis-open/docs/architecture-v2-tasks.md` 工作流 D 为同一事项（D1–D4 对应 W3.1–W3.4），执行与计工以 open 侧文档为准；本节保留 W3.5（knowledge 侧审核合入）。
+
 ### W3.1 语料集 corpus v1 设计与登记 — 2h
 - **执行思路**：选 30–40 张可再分发图像（CC0 来源如 Unsplash License 需核对再分发条款，稳妥用 Wikimedia CC0/自摄），覆盖照片/插画/截图/透明/大尺寸五类；存放于 lokvis-open `benchmark/corpus/` 或独立 R2 桶（避免 git 膨胀，用 manifest.json 记录 sha256+尺寸+类别+许可）；在 knowledge 仓登记 `ref:lokvis-corpus-v1`（kind: internal，url 指向 manifest）。
 - **验收**：manifest 含逐张许可信息；corpus 可通过脚本一键拉取。
