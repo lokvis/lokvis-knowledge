@@ -44,7 +44,7 @@ lokvis-knowledge/
 │   ├── benchmarks/            # CI 自动生成的 JSON（人工不直接编辑）
 │   ├── taxonomy/              # 受控词表：domains.yaml、feature-keys.yaml、env-keys.yaml
 │   └── references/            # 引用源登记：spec/官方文档 URL + 抓取日期
-├── scripts/                   # validate / build（YAML→JSON 打包）/ diff-report
+├── scripts/                   # validate / build（YAML→JSON 打包）/ stale-report（超期复核巡检）
 ├── packages/                  # build 产物的 npm 包壳（发布时生成 dist）
 │   ├── data-formats/
 │   ├── data-platforms/
@@ -79,8 +79,8 @@ lokvis-knowledge/
 
 ```
 PR（YAML 变更）→ CI schema 校验 + taxonomy 引用校验 + 来源必填校验
-  → merge main → Release Please 版本聚合
-  → GitHub Release（打 tag，附 JSON bundle）
+  → merge main → 手动打 tag `v*`（版本聚合,W2.3 裁决:暂不引入 Release Please）
+  → GitHub Release（release.yml 自动生成 Release Notes,附 JSON bundle）
   → npm publish @lokvis/data-formats / data-platforms / data-compatibility / data-benchmarks / data-taxonomy
 ```
 
@@ -90,7 +90,7 @@ PR（YAML 变更）→ CI schema 校验 + taxonomy 引用校验 + 来源必填�
 
 ## 5. Phase 1 数据范围（Image 域首批）
 
-- formats：webp、avif、jpeg、png、gif、heic、svg、bmp、tiff、ico、jxl（10–15 个）
+- formats：webp、avif、jpeg、png、gif、heic、svg、bmp、tiff、ico、jxl、apng、jp2、qoi（现 14 个,W4.2 第二批已并入）
 - platforms：instagram、shopify、wechat、x-twitter、facebook、youtube-thumbnail、email-attachment、web-favicon（8–10 个）
 - compatibility：image-browsers（上列格式 × Chrome/Safari/Firefox/Edge + 主要移动端）
 - benchmarks：由 lokvis-open runtime 在 CI 跑图像压缩基准，结果 PR 回本仓（Phase 1.4）
