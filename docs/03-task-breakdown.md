@@ -42,10 +42,14 @@
 - **验收**：新建 PR/Issue 时模板自动加载。
 - **完成（2026-07-30）**：`.github/PULL_REQUEST_TEMPLATE.md`、`.github/ISSUE_TEMPLATE/data-correction.yml`、`.github/ISSUE_TEMPLATE/data-request.yml`、`.github/CODEOWNERS` 已就位。
 
-### W1.5 首次发布 v0.1.0 演练 — 1h
+### W1.5 首次发布 v0.1.0 演练 — 1h ✅
 - **执行思路**：先本地 `pnpm ci` + `npm publish --dry-run`（逐包检查 files 列表与 dist 内容）；确认无误后打 tag `v0.1.0` 推送，观察 release.yml 全流程；验证 npm 上五包可安装、GitHub Release 附件完整。若失败，修复后 tag `v0.1.1` 重跑（不复用失败 tag）。
 - **验收**：`npm install @lokvis/data-formats@0.1.0` 成功且 JSON 可导入；Release 页有 tar.gz。
 - **依赖**：W1.1–W1.3。
+- **完成（2026-07-30）**：首发经 3 次尝试后成功（tag `v0.1.2`）：
+  - `v0.1.0` 失败：`release.yml` 的 `npm version` 步骤在版本已匹配时报 "Version not changed"（bug 修复：提交 `0dfa98a`，检测版本已匹配时跳过）
+  - `v0.1.1` 失败：`NPM_TOKEN` org secret 未授权新仓库（外部配置：org admin 更新 secret 的 repository access 列表加入 `lokvis-knowledge`）
+  - `v0.1.2` 成功：5 包均发布至 npm（`@lokvis/data-{formats,platforms,compatibility,benchmarks,taxonomy}@0.1.2`）；GitHub Release 含 `lokvis-knowledge-data.tar.gz` 附件；`npm install @lokvis/data-formats@0.1.2` 验证可导入（14 records / 14 references）。
 
 ---
 
