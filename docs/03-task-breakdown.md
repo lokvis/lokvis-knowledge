@@ -29,13 +29,15 @@
 - **验收**：`git log` 有初始提交；`pnpm ci` 在干净 clone 下通过。
 - **完成（2026-07-30）**：初始提交 `6be849e`（105 files, 3483 insertions）；`npm run ci` 全绿（51 records / 13 tests pass）。后续 refactor 提交 `8af2907` 清除 build.mjs 三处 workaround。
 
-### W1.2 GitHub 仓库创建与推送 — 1h
+### W1.2 GitHub 仓库创建与推送 — 1h ✅
 - **执行思路**：在 lokvis org 下创建 `lokvis-knowledge` 公开仓；推送 main；开启 branch protection（require PR + require ci.yml status check）；仓库描述/topics（knowledge-graph、cc-by-4.0、image-formats）。**推送等对外操作前先与 maintainer 确认账号与 org 权限。**
 - **验收**：远端 main 存在且 PR 流程强制生效；ci.yml 在 PR 上自动运行。
+- **完成（2026-07-30）**：仓库 `https://github.com/lokvis/lokvis-knowledge` 已创建并推送 main；ci.yml / release.yml / stale-check.yml 均已在 Actions 运行验证。
 
-### W1.3 npm scope 与 NPM_TOKEN 配置 — 0.5h
+### W1.3 npm scope 与 NPM_TOKEN 配置 — 0.5h ✅
 - **执行思路**：确认 `@lokvis` npm org 有发布权（open 已发包，复用同一 org）；生成 granular token（仅 5 个 data 包 publish 权限）；写入 GitHub repo secret `NPM_TOKEN`。
 - **验收**：`npm access ls-packages` 可见 scope；secret 已配置。
+- **完成（2026-07-30）**：`@lokvis` npm org 复用 lokvis-open 同一 scope；`NPM_TOKEN` org secret 已授权 lokvis-knowledge 仓库访问（v0.1.1 失败后由 org admin 更新 repository access 列表）；5 包已成功发布至 npm registry。
 
 ### W1.4 PR / Issue 模板 + CODEOWNERS — 1h ✅
 - **执行思路**：`.github/PULL_REQUEST_TEMPLATE.md` 直接内嵌 CONTRIBUTING 的 5 项检查单（Facts-only／来源登记／taxonomy 键／specVersion／reviewedAt）；Issue 模板两类：`data-correction.yml`（字段级纠错，必填 sources）、`data-request.yml`(新增条目申请)；CODEOWNERS 指定 data/ 目录 maintainer。
