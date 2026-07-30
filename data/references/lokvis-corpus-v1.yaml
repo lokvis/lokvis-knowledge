@@ -1,0 +1,7 @@
+id: ref:lokvis-corpus-v1
+title: "Lokvis benchmark corpus v1 (procedurally generated, CC0)"
+url: https://github.com/lokvis/lokvis-open/blob/main/benchmark/corpus/manifest.json
+publisher: Lokvis
+license: CC0-1.0
+accessedAt: "2026-07-30"
+kind: internal

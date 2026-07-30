@@ -1,0 +1,389 @@
+{
+  "id": "benchmark:image-ops-2026-07",
+  "version": "1.0.0",
+  "suite": "image-ops",
+  "runner": {
+    "engine": "canvas",
+    "engineVersion": "0.8.1",
+    "environment": "chromium-149.0.7827.55 (playwright 1.61.1)",
+    "hardwareClass": "local-dev"
+  },
+  "corpus": {
+    "name": "lokvis-corpus",
+    "imageCount": 14,
+    "sourceRef": "ref:lokvis-corpus-v1"
+  },
+  "results": [
+    {
+      "operation": "convert",
+      "from": "format:png",
+      "to": "format:jpeg",
+      "quality": 60,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 15.6,
+        "bytesRatioMedian": 0.1131,
+        "imageCount": 14,
+        "ssimMean": 0.9069
+      }
+    },
+    {
+      "operation": "convert",
+      "from": "format:png",
+      "to": "format:jpeg",
+      "quality": 80,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 22.2,
+        "bytesRatioMedian": 0.1558,
+        "imageCount": 14,
+        "ssimMean": 0.9082
+      }
+    },
+    {
+      "operation": "convert",
+      "from": "format:png",
+      "to": "format:jpeg",
+      "quality": 95,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 16.5,
+        "bytesRatioMedian": 0.3514,
+        "imageCount": 14,
+        "ssimMean": 0.9088
+      }
+    },
+    {
+      "operation": "convert",
+      "from": "format:png",
+      "to": "format:webp",
+      "quality": 60,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 220.9,
+        "bytesRatioMedian": 0.3628,
+        "imageCount": 14,
+        "ssimMean": 0.9883
+      }
+    },
+    {
+      "operation": "convert",
+      "from": "format:png",
+      "to": "format:webp",
+      "quality": 80,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 210.6,
+        "bytesRatioMedian": 0.3962,
+        "imageCount": 14,
+        "ssimMean": 0.9913
+      }
+    },
+    {
+      "operation": "convert",
+      "from": "format:png",
+      "to": "format:webp",
+      "quality": 95,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 395.65,
+        "bytesRatioMedian": 0.574,
+        "imageCount": 14,
+        "ssimMean": 0.9935
+      }
+    },
+    {
+      "operation": "convert",
+      "from": "format:png",
+      "to": "format:avif",
+      "quality": 60,
+      "params": {
+        "encoder": "wasm",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 3034.1,
+        "bytesRatioMedian": 0.1119,
+        "imageCount": 12,
+        "ssimMean": 0.9894
+      }
+    },
+    {
+      "operation": "convert",
+      "from": "format:png",
+      "to": "format:avif",
+      "quality": 80,
+      "params": {
+        "encoder": "wasm",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 539.4,
+        "bytesRatioMedian": 0.2082,
+        "imageCount": 12,
+        "ssimMean": 0.9912
+      }
+    },
+    {
+      "operation": "convert",
+      "from": "format:png",
+      "to": "format:avif",
+      "quality": 95,
+      "params": {
+        "encoder": "wasm",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 1282.3,
+        "bytesRatioMedian": 0.2652,
+        "imageCount": 12,
+        "ssimMean": 0.993
+      }
+    },
+    {
+      "operation": "convert",
+      "from": "format:jpeg",
+      "to": "format:webp",
+      "quality": 60,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 116,
+        "bytesRatioMedian": 0.2554,
+        "imageCount": 14,
+        "ssimMean": 0.9935
+      }
+    },
+    {
+      "operation": "convert",
+      "from": "format:jpeg",
+      "to": "format:webp",
+      "quality": 80,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 143.75,
+        "bytesRatioMedian": 0.3142,
+        "imageCount": 14,
+        "ssimMean": 0.9964
+      }
+    },
+    {
+      "operation": "convert",
+      "from": "format:jpeg",
+      "to": "format:webp",
+      "quality": 95,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 143.95,
+        "bytesRatioMedian": 0.8557,
+        "imageCount": 14,
+        "ssimMean": 0.9987
+      }
+    },
+    {
+      "operation": "convert",
+      "from": "format:jpeg",
+      "to": "format:avif",
+      "quality": 60,
+      "params": {
+        "encoder": "wasm",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 2119.8,
+        "bytesRatioMedian": 0.1415,
+        "imageCount": 12,
+        "ssimMean": 0.9975
+      }
+    },
+    {
+      "operation": "convert",
+      "from": "format:jpeg",
+      "to": "format:avif",
+      "quality": 80,
+      "params": {
+        "encoder": "wasm",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 495.3,
+        "bytesRatioMedian": 0.291,
+        "imageCount": 12,
+        "ssimMean": 0.9983
+      }
+    },
+    {
+      "operation": "convert",
+      "from": "format:jpeg",
+      "to": "format:avif",
+      "quality": 95,
+      "params": {
+        "encoder": "wasm",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 767.55,
+        "bytesRatioMedian": 0.7227,
+        "imageCount": 12,
+        "ssimMean": 0.9994
+      }
+    },
+    {
+      "operation": "compress",
+      "from": "format:jpeg",
+      "to": "format:jpeg",
+      "quality": 60,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 16.85,
+        "bytesRatioMedian": 0.5021,
+        "imageCount": 14,
+        "ssimMean": 0.9974
+      }
+    },
+    {
+      "operation": "compress",
+      "from": "format:jpeg",
+      "to": "format:jpeg",
+      "quality": 80,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 15.3,
+        "bytesRatioMedian": 0.7569,
+        "imageCount": 14,
+        "ssimMean": 0.9987
+      }
+    },
+    {
+      "operation": "compress",
+      "from": "format:jpeg",
+      "to": "format:jpeg",
+      "quality": 95,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 16.45,
+        "bytesRatioMedian": 1.2433,
+        "imageCount": 14,
+        "ssimMean": 0.9997
+      }
+    },
+    {
+      "operation": "compress",
+      "from": "format:webp",
+      "to": "format:webp",
+      "quality": 60,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 200.1,
+        "bytesRatioMedian": 0.6374,
+        "imageCount": 14,
+        "ssimMean": 0.9902
+      }
+    },
+    {
+      "operation": "compress",
+      "from": "format:webp",
+      "to": "format:webp",
+      "quality": 80,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 170.5,
+        "bytesRatioMedian": 0.7634,
+        "imageCount": 14,
+        "ssimMean": 0.9927
+      }
+    },
+    {
+      "operation": "compress",
+      "from": "format:webp",
+      "to": "format:webp",
+      "quality": 95,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 215.1,
+        "bytesRatioMedian": 1.3029,
+        "imageCount": 14,
+        "ssimMean": 0.9953
+      }
+    },
+    {
+      "operation": "resize",
+      "from": "format:png",
+      "to": "format:png",
+      "quality": 95,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 13.5,
+        "bytesRatioMedian": 0.857,
+        "imageCount": 14
+      }
+    },
+    {
+      "operation": "resize",
+      "from": "format:jpeg",
+      "to": "format:jpeg",
+      "quality": 95,
+      "params": {
+        "encoder": "native",
+        "runsPerImage": 5
+      },
+      "metrics": {
+        "encodeMsMedian": 15.55,
+        "bytesRatioMedian": 0.5681,
+        "imageCount": 14
+      }
+    }
+  ],
+  "generatedAt": "2026-07-30T15:57:19.454Z",
+  "sources": [
+    "ref:lokvis-corpus-v1"
+  ],
+  "reviewedAt": "2026-07-30"
+}

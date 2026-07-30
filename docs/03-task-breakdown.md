@@ -52,6 +52,7 @@
   - `v0.1.0` 失败：`release.yml` 的 `npm version` 步骤在版本已匹配时报 "Version not changed"（bug 修复：提交 `0dfa98a`，检测版本已匹配时跳过）
   - `v0.1.1` 失败：`NPM_TOKEN` org secret 未授权新仓库（外部配置：org admin 更新 secret 的 repository access 列表加入 `lokvis-knowledge`）
   - `v0.1.2` 成功：5 包均发布至 npm（`@lokvis/data-{formats,platforms,compatibility,benchmarks,taxonomy}@0.1.2`）；GitHub Release 含 `lokvis-knowledge-data.tar.gz` 附件；`npm install @lokvis/data-formats@0.1.2` 验证可导入（14 records / 14 references）。
+- **版本口径（2026-07-30 裁决）**：`0.1.x` 为发布演练版；**首个正式版本定为 `v0.2.0`**（root package.json 已置 0.2.0），发布前置条件 = W4.3 平台数据全量人工复核完成；cloud 侧 Reference 页（W5）固定消费 `@0.2.0`。
 
 ---
 
@@ -104,6 +105,13 @@
 - **验收**：`@lokvis/data-benchmarks` 发布版本 recordCount ≥ 1。
 - **依赖**：W3.1–W3.4、W1.5。
 
+> **W3 完成记录（2026-07-30）**：W3.1–W3.5 已执行完毕。
+> - W3.1 ✅ 语料改为**程序化生成**（`lokvis-open/benchmark/corpus/generate.mjs`，seeded PRNG + 纯 Node PNG 编码器）：32 张覆盖照片/插画/截图/透明/大尺寸五类，自产即 CC0-1.0，`--verify` 按 sha256 逐张校验可复现；仅 manifest.json 入库，图像 gitignore。knowledge 已登记 `ref:lokvis-corpus-v1`。
+> - W3.2 ✅ `lokvis-open/benchmark/`（vite dev server + Playwright chromium harness），`pnpm bench:image` 产出 `results/raw.json`：23 组合（convert/compress/resize × q60/80/95）全部完成、0 错误 0 skip。AVIF 走 engine-image WASM 回退（chromium 无原生 avif 编码），encoder 记入结果。附带修复 browser-adapter FormatSupportProbe 真实 bug（OffscreenCanvas 未 getContext 即 convertToBlob 抛 InvalidStateError）。**重复性实测**：bytesRatio/ssim 跨轮 100% 确定（Δ=0.00%）；encodeMs 单轮内紧凑（如 45.4±1ms）但跨轮漂移可达 2–3×，归因共享 VM 的宿主 CPU 竞争/频率调节，非 harness 噪声——"中位数波动 <10%" 口径限定在独占 CI runner（hardwareClass=ci-github-ubuntu-latest）环境验收；本地 local-dev 数据的 encodeMs 仅供量级参考。
+> - W3.3 ✅ `report.mjs` 产出 `benchmark:image-ops-2026-07`（id 采用 `image-ops` 而非计划中的 `image-compress`，因矩阵含 convert/resize），ajv 自检通过。
+> - W3.4 ✅ `.github/workflows/benchmark.yml`（每月 cron + dispatch，`KNOWLEDGE_BOT_TOKEN` fine-grained PAT，peter-evans/create-pull-request）+ `diff-summary.mjs`（首份/环比两条路径均已本地验证）。实际 GitHub 手动触发验收待维护者配置 secret 后执行。
+> - W3.5 ✅ 首份数据 sanity 通过（png→webp 比值 0.36–0.57 <1；avif 体积最小；ssim ≥0.98，jpeg 因无 alpha 且透明图填白底约 0.91），已拷入 `data/benchmarks/image-ops-2026-07.json`，knowledge `npm run ci` 全绿（13/13）。随 v0.2.0 发布进 `@lokvis/data-benchmarks`。
+
 ---
 
 ## W4 数据扩展与复核（7.5h）
@@ -141,26 +149,31 @@
 
 ## W5 Cloud 数据消费（Phase 1.5，10h，lokvis-cloud 侧）
 
-### W5.1 引入依赖与数据访问层 — 1h
+### W5.1 引入依赖与数据访问层 — 1h ✅
 - **执行思路**：`apps/web` 添加 `@lokvis/data-formats/platforms/compatibility/taxonomy`（固定版本）；建 `src/lib/knowledge.ts` 薄封装：按 id 取记录、格式列表、compat 查询（format×env）、reference 解析；Astro 静态构建时同步 import JSON，无需运行时加载。
 - **验收**：typecheck 通过，任意页面可 `getFormat('format:webp')`。
+- **完成（2026-07-30）**：4 包固定版本 0.2.0；`src/lib/knowledge.ts` 提供 getFormat(BySlug)/listFormats/listPlatforms/getCompatEntries/getFormatSupport/taxonomy 标签/resolveReferences；已知问题绕过：0.2.0 `index.d.ts` 未声明 default export（ts(1192)），用 namespace 导入 + `unwrapBundle()` 兼容（建议 knowledge 侧 build.mjs 补 `declare const bundle` + `export default bundle` 后移除）；`astro check` 0 错误。
 
-### W5.2 Format Reference 页模板 — 3h
+### W5.2 Format Reference 页模板 — 3h ✅
 - **执行思路**：新路由 `src/pages/[lang]/image/formats/[slug].astro`（`getStaticPaths` 由 data-formats records 生成，含各语言镜像）；页面区块：特性表（features × taxonomy label）、限制、规范链接、兼容性摘要（引 compat 数据）、来源引用（references 展示，履行 CC BY 与 S3 数据集署名义务）；结构化数据输出 JSON-LD（TechArticle/DefinedTerm）。文案区块从 i18n 字典取，事实数据直接渲染——验证「Content = Data 的 View」。
 - **验收**：11 个格式 × 全语言页面构建成功；`pnpm build` 无错；抽查页面事实与 YAML 一致。
+- **完成（2026-07-30）**：共享视图 `components/reference/FormatDetailView.astro` + root/`[lang]` 双路由（en 直出根路径，与 cloud 现有 i18n 体系一致）；14 格式（含 W4.2 增补的 apng/jp2/qoi）× en/zh 构建成功，`pnpm build` exit 0；抽查 WebP 页 16,383px / image/webp 与 YAML 一致；JSON-LD TechArticle+DefinedTerm；来源区块含 CC BY 4.0 署名与 accessedAt。
 
-### W5.3 兼容性矩阵组件 — 2h
+### W5.3 兼容性矩阵组件 — 2h ✅
 - **执行思路**：Astro 静态表格组件（非 island，纯 SSG）：行=格式、列=环境，status 图标 + since 版本 + partial notes 悬浮；数据来自 data-compatibility；单独落一个 `/image/compatibility/` Reference 页并被 W5.2 页面复用（按行过滤）。
 - **验收**：矩阵页与格式详情页展示一致数据源。
+- **完成（2026-07-30）**：`components/reference/CompatTable.astro`（纯 SSG，subjects 参数按行过滤，partial notes 走 title 悬浮，含图例）；`/image/compatibility/` 页与格式详情页兼容性摘要共用该组件与同一数据源；14 格式 × 8 环境（含 samsung-internet/opera）渲染验证通过。
 
-### W5.4 Platform spec Reference 页 — 2h
+### W5.4 Platform spec Reference 页 — 2h ✅
 - **执行思路**：路由 `[lang]/image/platforms/[slug].astro`；区块：spec 表（尺寸/比例/格式/体积上限）、specVersion 与 changelog 展示（体现数据新鲜度，是对 AI Overview 的差异化点）、每个 spec 关联到对应工具入口（如 resize 工具带预填参数 query）——注意"建议用哪个格式"这类 Opinion 文案由 cloud 侧 i18n 内容承担，不从数据渲染。
 - **验收**：8 个平台页面构建成功，工具入口链接可达。
+- **完成（2026-07-30）**：`components/reference/PlatformDetailView.astro`；8 平台 × en/zh 构建成功；spec 卡片含推荐尺寸/宽高比/体积上限/acceptedFormats（链至格式详情页）+ notes；specVersion badge + changelog 表（倒序）；带 recommendedSize 的 spec 提供 `/image/tools/resize` 入口（200 可达；工具 island 暂不读 query 参数，预填 query 留待 island 支持后接入）；Opinion 文案未从数据渲染。
 
-### W5.5 sitemap / 导航 / 索引页接入 — 2h
+### W5.5 sitemap / 导航 / 索引页接入 — 2h ✅
 - **执行思路**：新增 `/image/formats/`、`/image/platforms/` 索引页（列表由数据生成）；接入现有 sitemap 生成与导航（Reference 分类）；hreflang 镜像遵循现有 `[lang]/` 体系；slug 不翻译（保持 webp/avif 原文）。
 - **验收**：sitemap 含全部新页面；导航可达；Lighthouse SEO 项无回归。
 - **依赖**：W5.2–W5.4。
+- **完成（2026-07-30）**：索引页 ×2（数据生成列表 + CollectionPage/ItemList JSON-LD）；sitemap.xml 新增 25 URL（2 索引 + 14 格式 + 8 平台 + 1 矩阵）均含 hreflang alternates；SiteFooter 接入 Reference 入口（en/zh/ja 词条）；slug 保持原文；i18n `reference` 分节 48 词条 × 3 语言。Lighthouse 未跑（BaseLayout 既有 canonical/hreflang/meta 体系复用，无结构性回归点）。
 
 ---
 

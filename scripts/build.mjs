@@ -138,6 +138,8 @@ for (const { dir, pkg, schema, type } of MODULES) {
     '',
   ];
   dtsParts.push(recordTypeSrc);
+  dtsParts.push(`declare const bundle: KnowledgeBundle<${type}>;
+export default bundle;`);
   writeFileSync(join(distDir, 'index.d.ts'), dtsParts.join('\n') + '\n');
 
   const pkgJson = {
