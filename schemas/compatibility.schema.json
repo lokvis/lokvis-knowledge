@@ -58,6 +58,20 @@
       "properties": {
         "status": { "enum": ["supported", "partial", "unsupported", "unknown"] },
         "since": { "type": "string" },
+        "notes": { "type": ["string", "null"] },
+        "encode": { "$ref": "#/$defs/encodeSupport" }
+      },
+      "if": { "properties": { "status": { "const": "partial" } } },
+      "then": { "required": ["status", "notes"] }
+    },
+    "encodeSupport": {
+      "title": "EncodeSupport",
+      "type": "object",
+      "required": ["status"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "enum": ["supported", "partial", "unsupported", "unknown"] },
+        "since": { "type": "string" },
         "notes": { "type": ["string", "null"] }
       },
       "if": { "properties": { "status": { "const": "partial" } } },

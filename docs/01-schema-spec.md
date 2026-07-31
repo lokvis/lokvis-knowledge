@@ -162,6 +162,17 @@ reviewedAt: "2026-07-30"
 
 - `status` ∈ `supported | partial | unsupported | unknown`
 - `since` 为环境版本字符串；`partial` 必须写 `notes` 说明范围
+- `support[env].encode`（可选）记录**编码**支持，与顶层 `status`（**解码/显示**）语义分离：
+  浏览器能解码某格式不代表 canvas 能编码它（如 chrome 可解码 AVIF，但 `canvas.toBlob('image/avif')`
+  会静默回退为 PNG）。`encode` 与 `status` 同形（`status` 枚举 + 可选 `since`/`notes`，`partial` 必须写 `notes`），
+  但不再嵌套 `encode`。目前仅对运行时探测覆盖的 5 个格式（jpeg/png/webp/avif/gif）填写 encode 列，
+  作为 open 侧 `FormatSupportProbe` 的同语义双向守卫；其余格式保持解码-only。
+
+```yaml
+  - subject: format:avif
+    support:
+      chrome: { status: supported, since: "85", encode: { status: unsupported, notes: "canvas 无 AVIF 编码器；toBlob('image/avif') 回退为 PNG。" } }
+```
 
 ---
 

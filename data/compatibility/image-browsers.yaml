@@ -1,5 +1,5 @@
 id: compat:image-browsers
-version: 1.2.0
+version: 1.3.0
 domain: image
 environments:
   - env: chrome
@@ -13,54 +13,54 @@ environments:
 entries:
   - subject: format:jpeg
     support:
-      chrome: { status: supported, since: "1" }
-      safari: { status: supported, since: "1" }
-      firefox: { status: supported, since: "1" }
-      edge: { status: supported, since: "12" }
-      ios-safari: { status: supported, since: "1" }
-      android-chrome: { status: supported, since: "18" }
-      samsung-internet: { status: supported, since: "4" }
-      opera: { status: supported, since: "15" }
+      chrome: { status: supported, since: "1", encode: { status: supported } }
+      safari: { status: supported, since: "1", encode: { status: supported } }
+      firefox: { status: supported, since: "1", encode: { status: supported } }
+      edge: { status: supported, since: "12", encode: { status: supported } }
+      ios-safari: { status: supported, since: "1", encode: { status: supported } }
+      android-chrome: { status: supported, since: "18", encode: { status: supported } }
+      samsung-internet: { status: supported, since: "4", encode: { status: supported } }
+      opera: { status: supported, since: "15", encode: { status: supported } }
   - subject: format:png
     support:
-      chrome: { status: supported, since: "1" }
-      safari: { status: supported, since: "1" }
-      firefox: { status: supported, since: "1" }
-      edge: { status: supported, since: "12" }
-      ios-safari: { status: supported, since: "1" }
-      android-chrome: { status: supported, since: "18" }
-      samsung-internet: { status: supported, since: "4" }
-      opera: { status: supported, since: "15" }
+      chrome: { status: supported, since: "1", encode: { status: supported } }
+      safari: { status: supported, since: "1", encode: { status: supported } }
+      firefox: { status: supported, since: "1", encode: { status: supported } }
+      edge: { status: supported, since: "12", encode: { status: supported } }
+      ios-safari: { status: supported, since: "1", encode: { status: supported } }
+      android-chrome: { status: supported, since: "18", encode: { status: supported } }
+      samsung-internet: { status: supported, since: "4", encode: { status: supported } }
+      opera: { status: supported, since: "15", encode: { status: supported } }
   - subject: format:gif
     support:
-      chrome: { status: supported, since: "1" }
-      safari: { status: supported, since: "1" }
-      firefox: { status: supported, since: "1" }
-      edge: { status: supported, since: "12" }
-      ios-safari: { status: supported, since: "1" }
-      android-chrome: { status: supported, since: "18" }
-      samsung-internet: { status: supported, since: "4" }
-      opera: { status: supported, since: "15" }
+      chrome: { status: supported, since: "1", encode: { status: unsupported, notes: "canvas 位图编码器不产出 GIF；toBlob('image/gif') 回退为 image/png。" } }
+      safari: { status: supported, since: "1", encode: { status: unsupported, notes: "canvas 位图编码器不产出 GIF；toBlob('image/gif') 回退为 image/png。" } }
+      firefox: { status: supported, since: "1", encode: { status: unsupported, notes: "canvas 位图编码器不产出 GIF；toBlob('image/gif') 回退为 image/png。" } }
+      edge: { status: supported, since: "12", encode: { status: unsupported, notes: "canvas 位图编码器不产出 GIF；toBlob('image/gif') 回退为 image/png。" } }
+      ios-safari: { status: supported, since: "1", encode: { status: unsupported, notes: "canvas 位图编码器不产出 GIF；toBlob('image/gif') 回退为 image/png。" } }
+      android-chrome: { status: supported, since: "18", encode: { status: unsupported, notes: "canvas 位图编码器不产出 GIF；toBlob('image/gif') 回退为 image/png。" } }
+      samsung-internet: { status: supported, since: "4", encode: { status: unsupported, notes: "canvas 位图编码器不产出 GIF；toBlob('image/gif') 回退为 image/png。" } }
+      opera: { status: supported, since: "15", encode: { status: unsupported, notes: "canvas 位图编码器不产出 GIF；toBlob('image/gif') 回退为 image/png。" } }
   - subject: format:webp
     support:
-      chrome: { status: supported, since: "32" }
-      safari: { status: supported, since: "14" }
-      firefox: { status: supported, since: "65" }
-      edge: { status: supported, since: "18" }
-      ios-safari: { status: supported, since: "14" }
-      android-chrome: { status: supported, since: "32" }
-      samsung-internet: { status: supported, since: "4" }
-      opera: { status: supported, since: "19" }
+      chrome: { status: supported, since: "32", encode: { status: supported } }
+      safari: { status: supported, since: "14", encode: { status: supported } }
+      firefox: { status: supported, since: "65", encode: { status: supported } }
+      edge: { status: supported, since: "18", encode: { status: supported } }
+      ios-safari: { status: supported, since: "14", encode: { status: supported } }
+      android-chrome: { status: supported, since: "32", encode: { status: supported } }
+      samsung-internet: { status: supported, since: "4", encode: { status: supported } }
+      opera: { status: supported, since: "19", encode: { status: supported } }
   - subject: format:avif
     support:
-      chrome: { status: supported, since: "85" }
-      safari: { status: supported, since: "16.4" }
-      firefox: { status: supported, since: "93" }
-      edge: { status: supported, since: "121" }
-      ios-safari: { status: supported, since: "16.4" }
-      android-chrome: { status: supported, since: "85" }
-      samsung-internet: { status: supported, since: "14.0" }
-      opera: { status: supported, since: "71" }
+      chrome: { status: supported, since: "85", encode: { status: unsupported, notes: "无主流浏览器实现 canvas AVIF 编码器；toBlob/convertToBlob('image/avif') 回退为 image/png。" } }
+      safari: { status: supported, since: "16.4", encode: { status: unsupported, notes: "无主流浏览器实现 canvas AVIF 编码器；toBlob/convertToBlob('image/avif') 回退为 image/png。" } }
+      firefox: { status: supported, since: "93", encode: { status: unsupported, notes: "无主流浏览器实现 canvas AVIF 编码器；toBlob/convertToBlob('image/avif') 回退为 image/png。" } }
+      edge: { status: supported, since: "121", encode: { status: unsupported, notes: "无主流浏览器实现 canvas AVIF 编码器；toBlob/convertToBlob('image/avif') 回退为 image/png。" } }
+      ios-safari: { status: supported, since: "16.4", encode: { status: unsupported, notes: "无主流浏览器实现 canvas AVIF 编码器；toBlob/convertToBlob('image/avif') 回退为 image/png。" } }
+      android-chrome: { status: supported, since: "85", encode: { status: unsupported, notes: "无主流浏览器实现 canvas AVIF 编码器；toBlob/convertToBlob('image/avif') 回退为 image/png。" } }
+      samsung-internet: { status: supported, since: "14.0", encode: { status: unsupported, notes: "无主流浏览器实现 canvas AVIF 编码器；toBlob/convertToBlob('image/avif') 回退为 image/png。" } }
+      opera: { status: supported, since: "71", encode: { status: unsupported, notes: "无主流浏览器实现 canvas AVIF 编码器；toBlob/convertToBlob('image/avif') 回退为 image/png。" } }
   - subject: format:jxl
     support:
       chrome: { status: unsupported, notes: "Behind a flag in 91-109; flag removed in 110." }
@@ -151,5 +151,5 @@ entries:
       android-chrome: { status: unsupported }
       samsung-internet: { status: unsupported }
       opera: { status: unsupported }
-sources: [ref:caniuse-image-formats]
-reviewedAt: "2026-07-30"
+sources: [ref:caniuse-image-formats, ref:mdn-canvas-toblob]
+reviewedAt: "2026-07-31"
