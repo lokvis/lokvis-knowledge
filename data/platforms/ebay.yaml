@@ -1,0 +1,19 @@
+id: platform:ebay
+version: 1.0.0
+name: eBay
+category: e-commerce
+specVersion: "2026.08"
+specs:
+  - key: listing-image
+    kind: image
+    recommendedSize: { width: 1600, height: 1600 }
+    minSize: { width: 500, height: 500 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png, format:gif, format:webp]
+    notes: "Minimum 500 px on longest side; 1600 px recommended for zoom; up to 12 photos per listing."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:ebay]
+reviewedAt: "2026-08-01"

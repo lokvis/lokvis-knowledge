@@ -1,0 +1,26 @@
+id: platform:etsy
+version: 1.0.0
+name: Etsy
+category: e-commerce
+specVersion: "2026.08"
+specs:
+  - key: listing-image
+    kind: image
+    recommendedSize: { width: 2000, height: 2000 }
+    minSize: { width: 2000, height: 2000 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png, format:gif]
+    maxFileSize: 10485760
+    notes: "Minimum 2000 px shortest side for zoom; square aspect ratio recommended; max 10 MB."
+  - key: shop-banner
+    kind: image
+    recommendedSize: { width: 1200, height: 300 }
+    aspectRatio: "4:1"
+    acceptedFormats: [format:jpeg, format:png]
+    notes: "Shop banner displayed at top of shop page."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:etsy]
+reviewedAt: "2026-08-01"

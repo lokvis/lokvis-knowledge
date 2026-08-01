@@ -1,0 +1,24 @@
+id: platform:discord
+version: 1.0.0
+name: Discord
+category: messaging
+specVersion: "2026.08"
+specs:
+  - key: avatar
+    kind: image
+    recommendedSize: { width: 128, height: 128 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png, format:gif]
+    notes: "Minimum 128x128 px; displayed as circle. Animated GIF avatars supported with Nitro."
+  - key: server-banner
+    kind: image
+    recommendedSize: { width: 960, height: 540 }
+    aspectRatio: "16:9"
+    acceptedFormats: [format:jpeg, format:png, format:gif]
+    notes: "Server banner displayed at top of channel list; minimum Server Boost Level 2."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:discord]
+reviewedAt: "2026-08-01"

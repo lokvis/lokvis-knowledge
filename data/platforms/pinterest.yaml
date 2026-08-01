@@ -1,0 +1,24 @@
+id: platform:pinterest
+version: 1.0.0
+name: Pinterest
+category: social-media
+specVersion: "2026.08"
+specs:
+  - key: standard-pin
+    kind: image
+    recommendedSize: { width: 1000, height: 1500 }
+    aspectRatio: "2:3"
+    acceptedFormats: [format:jpeg, format:png, format:webp]
+    notes: "Recommended 2:3 aspect ratio for standard Pins."
+  - key: square-pin
+    kind: image
+    recommendedSize: { width: 1000, height: 1000 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png, format:webp]
+    notes: "Square format Pin."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:pinterest]
+reviewedAt: "2026-08-01"

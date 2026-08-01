@@ -1,0 +1,24 @@
+id: platform:amazon
+version: 1.0.0
+name: Amazon
+category: e-commerce
+specVersion: "2026.08"
+specs:
+  - key: product-image
+    kind: image
+    recommendedSize: { width: 2000, height: 2000 }
+    minSize: { width: 1000, height: 1000 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png, format:gif, format:tiff]
+    notes: "Main image must have pure white background (RGB 255,255,255); minimum 1000 px on longest side enables zoom; 2000 px enables full-resolution zoom."
+  - key: brand-banner
+    kind: image
+    recommendedSize: { width: 1500, height: 315 }
+    acceptedFormats: [format:jpeg, format:png]
+    notes: "A+ Content / Brand Story banner module."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:amazon]
+reviewedAt: "2026-08-01"

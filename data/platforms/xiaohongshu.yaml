@@ -1,0 +1,20 @@
+id: platform:xiaohongshu
+version: 1.0.0
+aliases: [platform:red]
+name: Xiaohongshu
+category: social-media
+specVersion: "2026.08"
+specs:
+  - key: note-image
+    kind: image
+    recommendedSize: { width: 1080, height: 1440 }
+    aspectRatio: "3:4"
+    acceptedFormats: [format:jpeg, format:png, format:webp]
+    maxFileSize: 20971520
+    notes: "3:4 vertical is the recommended ratio for note cover images; max 20 MB per image; up to 18 images per note."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:xiaohongshu]
+reviewedAt: "2026-08-01"

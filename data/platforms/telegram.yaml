@@ -1,0 +1,18 @@
+id: platform:telegram
+version: 1.0.0
+name: Telegram
+category: messaging
+specVersion: "2026.08"
+specs:
+  - key: profile-photo
+    kind: image
+    recommendedSize: { width: 512, height: 512 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png]
+    notes: "Profile photos are displayed as circles; 512x512 is the documented minimum upload size."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:telegram]
+reviewedAt: "2026-08-01"

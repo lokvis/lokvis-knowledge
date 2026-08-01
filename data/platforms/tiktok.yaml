@@ -1,0 +1,24 @@
+id: platform:tiktok
+version: 1.0.0
+name: TikTok
+category: social-media
+specVersion: "2026.08"
+specs:
+  - key: video-cover
+    kind: image
+    recommendedSize: { width: 1080, height: 1920 }
+    aspectRatio: "9:16"
+    acceptedFormats: [format:jpeg, format:png]
+    notes: "Vertical video cover; 1080x1920 is the standard upload resolution."
+  - key: profile-photo
+    kind: image
+    recommendedSize: { width: 200, height: 200 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png]
+    notes: "Displays as a circle; minimum 20x20 px."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:tiktok]
+reviewedAt: "2026-08-01"

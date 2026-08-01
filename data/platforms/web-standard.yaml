@@ -1,0 +1,28 @@
+id: platform:web-standard
+version: 1.0.0
+name: Web Standard
+category: web-standard
+specVersion: "2026.08"
+specs:
+  - key: og-image
+    kind: image
+    recommendedSize: { width: 1200, height: 630 }
+    aspectRatio: "1.91:1"
+    acceptedFormats: [format:jpeg, format:png, format:webp]
+    notes: "Open Graph image for social sharing previews; 1200x630 documented by Facebook/Meta as the standard OG image size."
+  - key: web-banner
+    kind: image
+    recommendedSize: { width: 1920, height: 600 }
+    acceptedFormats: [format:jpeg, format:png, format:webp]
+    notes: "Common full-width website hero banner at 1920 px viewport width."
+  - key: email-header
+    kind: image
+    recommendedSize: { width: 1200, height: 400 }
+    acceptedFormats: [format:jpeg, format:png]
+    notes: "Email marketing header image; 600-1200 px width recommended for email client compatibility."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:og-protocol]
+reviewedAt: "2026-08-01"

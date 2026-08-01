@@ -1,0 +1,24 @@
+id: platform:whatsapp
+version: 1.0.0
+name: WhatsApp
+category: messaging
+specVersion: "2026.08"
+specs:
+  - key: status-image
+    kind: image
+    recommendedSize: { width: 1080, height: 1920 }
+    aspectRatio: "9:16"
+    acceptedFormats: [format:jpeg, format:png]
+    notes: "Full-screen vertical status update; images are compressed server-side."
+  - key: profile-photo
+    kind: image
+    recommendedSize: { width: 640, height: 640 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png]
+    notes: "Profile photo displayed as circle; minimum 192x192 px."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:whatsapp]
+reviewedAt: "2026-08-01"

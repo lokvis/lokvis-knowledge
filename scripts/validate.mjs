@@ -19,6 +19,9 @@ const MODULES = [
 // Facts-only static guard: opinion-like keys are forbidden anywhere in data
 const FORBIDDEN_KEYS = ['recommended', 'bestfor', 'shoulduse', 'preferred', 'avoid', 'advice'];
 
+// Facts-only static guard: opinion superlatives in free-text fields (notes/changes)
+const OPINION_RE = /\b(best|worst|ideal for|perfect for|great for|excellent|amazing|should use|avoid using)\b/i;
+
 const STALE_MONTHS = 12;
 
 function loadDataFile(path) {
@@ -35,6 +38,19 @@ function scanForbiddenKeys(obj, path, file, errors) {
         errors.push(`${file}: forbidden opinion key "${k}" at ${path} (Facts-only rule)`);
       }
       scanForbiddenKeys(v, `${path}.${k}`, file, errors);
+    }
+  }
+}
+
+function scanOpinionLanguage(obj, path, file, errors) {
+  if (typeof obj === 'string') {
+    const m = OPINION_RE.exec(obj);
+    if (m) errors.push(`${file}: opinion language "${m[1]}" at ${path} (Facts-only rule)`);
+  } else if (Array.isArray(obj)) {
+    obj.forEach((v, i) => scanOpinionLanguage(v, `${path}[${i}]`, file, errors));
+  } else if (obj && typeof obj === 'object') {
+    for (const [k, v] of Object.entries(obj)) {
+      if (k === 'notes' || k === 'changes') scanOpinionLanguage(v, `${path}.${k}`, file, errors);
     }
   }
 }
@@ -154,6 +170,9 @@ export function runValidation({ dataRoot, schemaRoot }) {
       const age = (Date.now() - Date.parse(doc.reviewedAt)) / (30.44 * 24 * 3600 * 1000);
       if (age > STALE_MONTHS) warnings.push(`${file}: reviewedAt ${doc.reviewedAt} is stale (> ${STALE_MONTHS} months)`);
     }
+
+    // Facts-only: opinion language lint (notes/changelog strings)
+    scanOpinionLanguage(doc, '$', file, errors);
   }
 
   return { errors, warnings, records };

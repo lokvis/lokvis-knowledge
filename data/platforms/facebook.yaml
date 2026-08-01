@@ -14,7 +14,7 @@ specs:
     recommendedSize: { width: 320, height: 320 }
     aspectRatio: "1:1"
     acceptedFormats: [format:jpeg, format:png]
-    notes: "Official recommends 320x320 px for best quality; displays at 176x176 px on computers and 196x196 px on smartphones."
+    notes: "Official documents 320x320 px as the upload size; displays at 176x176 px on computers and 196x196 px on smartphones."
   - key: feed-image
     kind: image
     recommendedSize: { width: 1200, height: 630 }

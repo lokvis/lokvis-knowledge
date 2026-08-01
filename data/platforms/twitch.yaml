@@ -1,0 +1,24 @@
+id: platform:twitch
+version: 1.0.0
+name: Twitch
+category: social-media
+specVersion: "2026.08"
+specs:
+  - key: profile-photo
+    kind: image
+    recommendedSize: { width: 256, height: 256 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png, format:gif]
+    notes: "Profile image; displayed at 256x256 px minimum."
+  - key: panel-banner
+    kind: image
+    recommendedSize: { width: 1200, height: 480 }
+    aspectRatio: "5:2"
+    acceptedFormats: [format:jpeg, format:png]
+    notes: "Channel panel/offline banner image."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:twitch]
+reviewedAt: "2026-08-01"

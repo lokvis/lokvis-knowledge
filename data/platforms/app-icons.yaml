@@ -1,0 +1,24 @@
+id: platform:app-icons
+version: 1.0.0
+name: App Icons
+category: web-standard
+specVersion: "2026.08"
+specs:
+  - key: ios-app-icon
+    kind: image
+    recommendedSize: { width: 1024, height: 1024 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:png]
+    notes: "iOS App Store requires a single 1024x1024 px icon; system auto-derives all other sizes. No alpha channel (transparency)."
+  - key: android-xxxhdpi
+    kind: image
+    recommendedSize: { width: 192, height: 192 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:png, format:webp]
+    notes: "Android xxxhdpi (4x) launcher icon; adaptive icon foreground/background layers are 432x432 px with 264x264 safe zone."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:apple-hig-icons, ref:android-icons]
+reviewedAt: "2026-08-01"

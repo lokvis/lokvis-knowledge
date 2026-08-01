@@ -16,5 +16,8 @@ terms:
   - key: web-standard
     label: Web standard
     definition: "Cross-site web conventions (favicons, email attachments, OG images)."
+  - key: print
+    label: Print
+    definition: "Physical print media dimensions (paper sizes, business cards, photo prints)."
 sources: [ref:lokvis-editorial]
 reviewedAt: "2026-07-30"

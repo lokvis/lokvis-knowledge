@@ -10,7 +10,7 @@ spec:
   status: standard
 features:
   alpha: true
-  animation: true
+  animation: false
   lossy: false
   lossless: true
   exif: true

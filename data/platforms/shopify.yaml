@@ -11,7 +11,7 @@ specs:
     aspectRatio: "1:1"
     acceptedFormats: [format:jpeg, format:png, format:webp, format:heic, format:gif]
     maxFileSize: 20971520
-    notes: "Maximum 25 megapixels per image; up to 5000x5000 px. PNG is the best file type for most product images."
+    notes: "Maximum 25 megapixels per image; up to 5000x5000 px. Shopify docs state PNG preserves transparency without compression artifacts."
   - key: collection-image
     kind: image
     maxSize: { width: 5000, height: 5000 }
@@ -24,6 +24,6 @@ changelog:
     changes: "Initial snapshot."
   - specVersion: "2026.08"
     date: "2026-07-30"
-    changes: "W4.3 review: maxSize 4472x4472→5000x5000, megapixel limit 20→25 (corrected per source); notes clarified PNG as best file type."
+    changes: "W4.3 review: maxSize 4472x4472→5000x5000, megapixel limit 20→25 (corrected per source); notes clarified PNG transparency advantage."
 sources: [ref:shopify]
 reviewedAt: "2026-07-30"

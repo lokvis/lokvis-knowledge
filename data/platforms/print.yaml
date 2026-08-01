@@ -1,0 +1,42 @@
+id: platform:print
+version: 1.0.0
+name: Print
+category: print
+specVersion: "2026.08"
+specs:
+  - key: a4-300dpi
+    kind: image
+    recommendedSize: { width: 2480, height: 3508 }
+    aspectRatio: "1:1.414"
+    acceptedFormats: [format:png, format:tiff, format:jpeg]
+    notes: "A4 (210x297 mm) at 300 DPI; standard print resolution."
+  - key: a4-150dpi
+    kind: image
+    recommendedSize: { width: 1240, height: 1754 }
+    aspectRatio: "1:1.414"
+    acceptedFormats: [format:png, format:jpeg]
+    notes: "A4 (210x297 mm) at 150 DPI; draft/proof quality."
+  - key: a3-300dpi
+    kind: image
+    recommendedSize: { width: 3508, height: 4961 }
+    aspectRatio: "1:1.414"
+    acceptedFormats: [format:png, format:tiff, format:jpeg]
+    notes: "A3 (297x420 mm) at 300 DPI."
+  - key: business-card
+    kind: image
+    recommendedSize: { width: 1063, height: 638 }
+    aspectRatio: "90:54"
+    acceptedFormats: [format:png, format:tiff, format:jpeg]
+    notes: "90x54 mm business card at 300 DPI (international standard size)."
+  - key: photo-4x6
+    kind: image
+    recommendedSize: { width: 1200, height: 1800 }
+    aspectRatio: "2:3"
+    acceptedFormats: [format:jpeg, format:png]
+    notes: "4x6 inch photo print at 300 DPI."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:iso-216]
+reviewedAt: "2026-08-01"

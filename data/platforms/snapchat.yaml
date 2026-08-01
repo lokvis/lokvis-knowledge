@@ -1,0 +1,18 @@
+id: platform:snapchat
+version: 1.0.0
+name: Snapchat
+category: social-media
+specVersion: "2026.08"
+specs:
+  - key: story-ad
+    kind: image
+    recommendedSize: { width: 1080, height: 1920 }
+    aspectRatio: "9:16"
+    acceptedFormats: [format:jpeg, format:png]
+    notes: "Full-screen vertical Story/Ad format; 9:16 aspect ratio required."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:snapchat]
+reviewedAt: "2026-08-01"

@@ -1,0 +1,20 @@
+id: platform:spotify
+version: 1.0.0
+name: Spotify
+category: social-media
+specVersion: "2026.08"
+specs:
+  - key: playlist-cover
+    kind: image
+    recommendedSize: { width: 300, height: 300 }
+    minSize: { width: 300, height: 300 }
+    aspectRatio: "1:1"
+    acceptedFormats: [format:jpeg, format:png]
+    maxFileSize: 4194304
+    notes: "Minimum 300x300 px; max 4 MB; no blurry or pixelated images."
+changelog:
+  - specVersion: "2026.08"
+    date: "2026-08-01"
+    changes: "Initial snapshot."
+sources: [ref:spotify]
+reviewedAt: "2026-08-01"
